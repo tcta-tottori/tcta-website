@@ -27,8 +27,7 @@ export const EXTRA_MATERIALS = {
     outline: {
       images: [
         img('r8-no19', 'outline-01.webp', '要項'),
-        img('r8-no19', 'outline-02.webp', 'シングルス申込用紙（後期）'),
-        img('r8-no19', 'outline-03.webp', 'ダブルス申込用紙（前期）'),
+        // 申込用紙（2・3ページ目）は画像では出さず、申込用紙のPDFボタンだけにする
       ],
       pdfs: [{ src: 'assets/pdf/events/r8-no19/令和8年度尾坂杯要項.pdf', label: '令和8年度 尾坂杯 要項・申込用紙', kb: 388 }],
     },
