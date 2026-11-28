@@ -11,7 +11,7 @@ import type { Match, Court } from '../../db/database';
 import { sortEventsByClass } from '../data/eventOrder';
 import {
   BarChart2, Play, CheckCircle, Clock, Users,
-  AlertCircle, Timer, Radio,
+  AlertCircle, Timer, Radio, MapPin,
 } from 'lucide-react';
 
 // ---------------------------------------------------------------------------
@@ -387,7 +387,10 @@ function TennisCourtBlock({
 // Main Component
 // ---------------------------------------------------------------------------
 
-export default function LiveDashboard() {
+/**
+ * view … 'dashboard'＝ライブダッシュボード（進み具合・予定・種目別進行）／'map'＝コートマップ（独立したページ /court-map。コートのマス目とコートの詳しい内容）
+ */
+export default function LiveDashboard({ view = 'dashboard' }: { view?: 'dashboard' | 'map' }) {
   const isMixedImported = useMixedStore(s => s.isImported);
   const isTeamImported = useTeamStore(s => s.isImported);
 
@@ -399,10 +402,11 @@ export default function LiveDashboard() {
     return <TeamLiveCourtView />;
   }
 
-  return <LiveDashboardInner />;
+  return <LiveDashboardInner view={view} />;
 }
 
-function LiveDashboardInner() {
+function LiveDashboardInner({ view }: { view: 'dashboard' | 'map' }) {
+  const isMap = view === 'map';
   const currentTournamentId = useAppStore(state => state.currentTournamentId);
   const matchDuration = useAppStore(state => state.scheduleConfig.matchDuration);
   const [selectedCourtId, setSelectedCourtId] = useState<string | null>(null);
@@ -641,8 +645,8 @@ function LiveDashboardInner() {
       {/* ===== HEADER（大会名と現在時刻） ===== */}
       <header className="dld-clock rv-in">
         <div className="dld-clock__titles">
-          <p className="dld-clock__en"><BarChart2 className="w-3.5 h-3.5" />LIVE DASHBOARD</p>
-          <h1 className="dld-clock__title">ライブダッシュボード</h1>
+          <p className="dld-clock__en">{isMap ? <MapPin className="w-3.5 h-3.5" /> : <BarChart2 className="w-3.5 h-3.5" />}{isMap ? 'COURT MAP' : 'LIVE DASHBOARD'}</p>
+          <h1 className="dld-clock__title">{isMap ? 'コートマップ' : 'ライブダッシュボード'}</h1>
           <p className="dld-clock__sub">
             {currentTournament ? currentTournament.name : '大会を選択してください'}
           </p>
@@ -656,8 +660,8 @@ function LiveDashboardInner() {
         </div>
       </header>
 
-      {/* ===== TOP ROW: Donut + Stats + Schedule ===== */}
-      <section className={`dld-summary ${scheduleDelay ? 'has-schedule' : ''}`}>
+      {/* ===== TOP ROW: Donut + Stats + Schedule（ダッシュボードだけ） ===== */}
+      {!isMap && <section className={`dld-summary ${scheduleDelay ? 'has-schedule' : ''}`}>
         {/* Donut chart */}
         <div className="dld-summary__donut">
           <DonutChart
@@ -713,10 +717,11 @@ function LiveDashboardInner() {
             )}
           </div>
         )}
-      </section>
+      </section>}
 
-      {/* ===== COURT MAP ===== */}
-      {courtStatusList.length > 0 && (
+      {/* ===== COURT MAP（コートマップのページだけ） ===== */}
+      {isMap && courtStatusList.length === 0 && <p className="dld-empty">コートが登録されていません。</p>}
+      {isMap && courtStatusList.length > 0 && (
         <SkSection
           en="Court Map"
           title="コートマップ"
@@ -778,14 +783,8 @@ function LiveDashboardInner() {
                   </div>
                 )}
 
-                {/* 通路表示（ブロック間、本部以外） */}
-                {blockIdx !== hqAfterBlock && blockIdx < courtBlocks.length - 1 && (
-                  <div className="flex flex-col items-center justify-center mx-1 self-center">
-                    <div className="h-16 border-l border-dashed border-gray-300" />
-                    <span className="text-[9px] text-gray-400 my-1">通路</span>
-                    <div className="h-16 border-l border-dashed border-gray-300" />
-                  </div>
-                )}
+                {/* ブロックの間は少しあけるだけ（通路の表示はしない） */}
+                {blockIdx !== hqAfterBlock && blockIdx < courtBlocks.length - 1 && <div className="w-3" aria-hidden="true" />}
               </div>
             ))}
           </div>
@@ -825,21 +824,14 @@ function LiveDashboardInner() {
                     <div className="flex-1 h-px bg-[var(--gray-300)]" />
                   </div>
                 )}
-                {blockIdx < courtBlocks.length - 1 && blockIdx !== hqAfterBlock && (
-                  <div className="flex items-center gap-2 w-full max-w-lg">
-                    <div className="flex-1 h-px bg-gray-200" />
-                    <span className="text-[9px] text-gray-400">通路</span>
-                    <div className="flex-1 h-px bg-gray-200" />
-                  </div>
-                )}
               </div>
             ))}
           </div>
         </SkSection>
       )}
 
-      {/* ===== COURT DETAIL ===== */}
-      {selectedDetail && (
+      {/* ===== COURT DETAIL（コートマップのページだけ） ===== */}
+      {isMap && selectedDetail && (
         <SkSection
           accent
           className="dld-detail"
@@ -910,8 +902,8 @@ function LiveDashboardInner() {
         </SkSection>
       )}
 
-      {/* ===== EVENT PROGRESS ===== */}
-      {eventProgress.length > 0 && (
+      {/* ===== EVENT PROGRESS（ダッシュボードだけ） ===== */}
+      {!isMap && eventProgress.length > 0 && (
         <SkSection en="Progress" title="種目別進行" count={`${eventProgress.length}種目`} flush>
           <ul className="dld-events">
             {eventProgress.map(ep => (

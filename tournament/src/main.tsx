@@ -135,6 +135,7 @@ createRoot(document.getElementById('root')!).render(
           <Route path="finals" element={<CourtBracketPage only="tournament" />} />
           <Route path="schedule" element={<CourtSchedule />} />
           <Route path="dashboard" element={<LiveDashboard />} />
+          <Route path="court-map" element={<LiveDashboard view="map" />} />
           <Route path="broadcast" element={<LiveBroadcastPage />} />
           {/* results ルートは結果タブ削除に伴い廃止 */}
 

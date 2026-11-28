@@ -57,6 +57,8 @@ const ALL_MAIN_TABS: MainTab[] = [
   { id: 'S-07c', path: '/league', label: '予選リーグ', en: 'LEAGUE', icon: LayoutGrid },
   { id: 'S-07d', path: '/finals', label: '決勝トーナメント', en: 'FINALS', icon: Medal },
   { id: 'S-09', path: '/dashboard', label: 'ダッシュボード', en: 'DASHBOARD', icon: BarChart2 },
+  // コートマップ（ダッシュボードから独立したページ）
+  { id: 'S-09c', path: '/court-map', label: 'コートマップ', en: 'COURT MAP', icon: MapPin },
   { id: 'S-09b', path: '/broadcast', label: 'ライブ配信', en: 'LIVE', icon: Radio },
   { id: 'S-10', path: '/print', label: '印刷', en: 'PRINT', icon: Printer },
   { id: 'S-11', path: '/manual', label: 'マニュアル', en: 'MANUAL', icon: HelpCircle },
@@ -75,7 +77,7 @@ const ALL_MAIN_TABS: MainTab[] = [
 const NAV_GROUPS: { key: string; label: string; en: string; paths: string[] }[] = [
   { key: 'prep', label: '大会選択', en: 'SELECT', paths: ['/data', '/data/review'] },
   // 試合の当日に使う画面（受付から対戦順・時間割・ドロー・スコア・状況・配信まで）は 1 つのまとまりにする
-  { key: 'run', label: '大会進行', en: 'OPERATION', paths: ['/entry', '/draw-lot', '/draw-table', '/referee', '/schedule-sheet', '/court-bracket', '/league', '/finals', '/score', '/dashboard', '/broadcast'] },
+  { key: 'run', label: '大会進行', en: 'OPERATION', paths: ['/entry', '/draw-lot', '/draw-table', '/referee', '/schedule-sheet', '/court-bracket', '/league', '/finals', '/score', '/dashboard', '/court-map', '/broadcast'] },
   { key: 'print', label: '印刷', en: 'PRINT', paths: ['/print'] },
   // 選手・所属（ふりがな辞書）はデータ管理と並べて、設定のまとまりに入れる
   { key: 'settings', label: '設定', en: 'SETTINGS', paths: ['/settings', '/data-tools', '/dict', '/manual', '/insta'] },

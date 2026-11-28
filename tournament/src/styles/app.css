@@ -1230,3 +1230,4 @@ html.is-lite .mqt.is-run .mqt__track { animation: none; }
 .cg-c.is-sel { border-color: var(--ink); box-shadow: 0 0 0 2px var(--ink) inset; cursor: pointer; }
 /* スコア入力のコート欄（タップでマス目を開く） */
 .op-sid__courtbtn { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; text-align: left; cursor: pointer; }
+.dld-empty { margin: 16px 0; text-align: center; font: 400 13px/1.6 var(--fjp); color: var(--gray-500); }

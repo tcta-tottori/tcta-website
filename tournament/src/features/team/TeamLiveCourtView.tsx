@@ -294,14 +294,6 @@ export default function TeamLiveCourtView() {
                   })}
                 </div>
               </div>
-              {/* 通路 */}
-              {blockIdx < physicalBlocks.length - 1 && (
-                <div className="flex items-center gap-2 w-full max-w-lg">
-                  <div className="flex-1 h-px bg-gray-200" />
-                  <span className="text-[9px] text-gray-400">通路</span>
-                  <div className="flex-1 h-px bg-gray-200" />
-                </div>
-              )}
             </div>
           ))}
         </div>
