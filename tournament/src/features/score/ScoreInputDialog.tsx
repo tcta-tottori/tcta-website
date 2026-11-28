@@ -256,10 +256,12 @@ export default function ScoreInputDialog({
     return () => { if (timerRef.current) clearInterval(timerRef.current); };
   }, [match?.matchId, match?.status, match?.updatedAt]);
 
-  // 開いたらすぐスコアを打てるよう、最初のセットの左の欄を選んだ状態にする（終わった試合は除く）。
+  // 開いたらすぐスコアを打てるよう、最初のセットの左の欄を選んだ状態にする。
+  // ただし試合中（コートに入っている）の試合だけ。待機中の試合は、時間割で仮のコートが入っていてもまだ始まっていないので、
+  // 欄を選ばず（キーボードを出さず）にポップアップ全体を見せる。終わった試合も選ばない。
   // ポップアップの開くアニメーションのあとに合わせる
   useEffect(() => {
-    if (!match || match.status === 'finished' || match.status === 'walkover' || !autoFocusInput) return;
+    if (!match || match.status !== 'playing' || !autoFocusInput) return;
     const id = setTimeout(() => {
       const el = inputRefs.current[0];
       if (el && !el.disabled && !bodyRef.current?.contains(document.activeElement)) focusAndSelect(el);
