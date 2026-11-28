@@ -15,6 +15,7 @@ import {
   createInitialState,
   type ScoreState,
 } from './liveScoreEngine';
+import { recordLivePoint, scheduleUpload } from './liveLog';
 
 /** ライブスコア開始に必要な情報 */
 export interface StartLiveScoreParams {
@@ -144,6 +145,8 @@ export async function saveScoreState(live: LiveScore, next: ScoreState): Promise
     tiebreakFirstServer: next.tiebreakFirstServer ?? null,
     updatedAt: Date.now(),
   });
+  // 点の流れを記録し、数秒おき・終了時にデータベースへ送る（動画にスコアを合わせるため。2 か月保管。liveLog.ts）
+  recordLivePoint(live, next);
 }
 
 /**
@@ -179,6 +182,8 @@ export async function updateLiveScoreCourt(live: LiveScore, courtId: string | nu
  * （勝者を次ラウンドへ送る。リーグ戦では送らない）。
  */
 export async function finalizeLiveScore(live: LiveScore, winner: 1 | 2): Promise<void> {
+  // 結果を確定したら、記録もすぐ送る（勝者・最終スコア入り）
+  scheduleUpload({ ...live, status: 'finished', winner }, 0);
   const match = await db.matches
     .where('matchId').equals(live.matchId)
     .filter(m => m.eventId === live.eventId)

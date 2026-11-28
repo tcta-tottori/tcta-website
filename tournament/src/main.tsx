@@ -67,6 +67,7 @@ import ScheduleSheet from './features/schedule/ScheduleSheet'
 import Scoreboard from './features/score/Scoreboard'
 import CourtSchedule from './features/schedule/CourtSchedule'
 import LiveDashboard from './features/live/LiveDashboard'
+import LiveLogPage from './features/livescore/LiveLogPage'
 
 import Manual from './features/manual/Manual'
 import PrintCenter from './features/print/PrintCenter'
@@ -123,6 +124,7 @@ createRoot(document.getElementById('root')!).render(
           <Route path="data/review/:id" element={<ReviewPage />} />
           <Route path="data-tools" element={<DataManagement />} />
           <Route path="insta" element={<InstaStoriesPage />} />
+          <Route path="live-logs" element={<LiveLogPage />} />
           <Route path="entry" element={<EntryRegistration />} />
 
           <Route path="draw-lot" element={<DrawGenerator />} />
