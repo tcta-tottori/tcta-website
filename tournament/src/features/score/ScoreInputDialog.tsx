@@ -25,7 +25,9 @@ import {
   UserX,
   AlertCircle,
   Radio,
+  ChevronDown,
 } from 'lucide-react';
+import CourtGrid from '../../components/ui/CourtGrid';
 import { useNavigate } from 'react-router-dom';
 import { startLiveScore } from '../livescore/liveScoreApi';
 import { useVisualViewport } from '../../components/ui/useVisualViewport';
@@ -148,6 +150,8 @@ export default function ScoreInputDialog({
   /** スーパータイブレーク（ファイナルセット10ポイント）スコア */
   const [superTB, setSuperTB] = useState<{ p1: string; p2: string }>({ p1: '', p2: '' });
   const [isProcessing, setIsProcessing] = useState(false);
+  /** コートのマス目（コート欄をタップして開く） */
+  const [courtGridOpen, setCourtGridOpen] = useState(false);
   const [elapsedTime, setElapsedTime] = useState('');
   /** W.O（ウォークオーバー）モード: null=通常, 1=P1のW.O, 2=P2のW.O */
   const [retPlayer, setRetPlayer] = useState<1 | 2 | null>(null);
@@ -819,6 +823,40 @@ export default function ScoreInputDialog({
   const canCall = !isFinished || !!retPlayer;
   const roundName = getRoundName(match.round);
 
+  // コートのマス目（スコア入力のコート欄をタップして開く）。自分の試合のコートは空きとして選べる
+  const courtGrid = courtGridOpen && match ? createPortal(
+    // （React のイベントはポータルを越えて親のスコア入力に伝わるので、ここで止める）
+    <div className="fixed inset-0 z-[110] flex items-center justify-center p-2 sm:p-4" onClick={(e) => { e.stopPropagation(); setCourtGridOpen(false); }} role="dialog" aria-modal="true" aria-label="コートを選ぶ">
+      <div className="op-sid__backdrop" />
+      <div className="psd-panel psd-panel--md cg-panel relative" onClick={e => e.stopPropagation()}>
+        <div className="sdlg__head psd-head psd-head--plain">
+          <span className="sec-head__mark sdlg__mark" aria-hidden="true" />
+          <div className="sdlg__heading">
+            <p className="sdlg__eyebrow">COURT</p>
+            <h3 className="sdlg__title">{isFinished ? 'コートを直す' : 'コートを選ぶ'}</h3>
+          </div>
+          <button onClick={() => setCourtGridOpen(false)} className="sdlg__close" aria-label="閉じる"><X className="w-5 h-5" /></button>
+        </div>
+        <div className="psd-body space-y-3">
+          <CourtGrid
+            courts={courts.map(c => ({
+              courtId: c.courtId, name: c.name,
+              status: c.courtId === match.courtId ? 'empty' : !c.isAvailable ? 'unavailable' : occupiedCourtIds.has(c.courtId) ? 'playing' : 'empty',
+            }))}
+            selectedId={match.courtId}
+            excludeMatchId={match.dbId}
+            allowAll={isFinished}
+            onPick={(id) => { void handleAssignCourt(id); setCourtGridOpen(false); }}
+          />
+          {match.courtId && (
+            <button type="button" className="btn btn--outline psd-btn psd-btn--block" onClick={() => { void handleAssignCourt(''); setCourtGridOpen(false); }}>コートを外す（未割当にする）</button>
+          )}
+        </div>
+      </div>
+    </div>,
+    document.body,
+  ) : null;
+
   return createPortal(
     // キーボード表示中は visualViewport の高さ・位置に合わせ、見えている領域だけを使う
     <div
@@ -828,6 +866,7 @@ export default function ScoreInputDialog({
     >
       {/* Backdrop */}
       <div className="op-sid__backdrop" />
+      {courtGrid}
 
       {/* Dialog — ヘッダー / スクロール本文 / 固定フッター の3段構成 */}
       <div
@@ -933,39 +972,11 @@ export default function ScoreInputDialog({
             {/* コート — 終了後も直せるようにする（記録したコートが違っていたときの修正用） */}
             <div className="flex items-center gap-2 sm:gap-3">
               <span className="text-xs text-gray-500 w-12 sm:w-14 shrink-0">{isFinished ? 'コート修正' : 'コート'}</span>
-              {(() => {
-                // 空きコート = 使用可能 かつ 試合中でない（埋まっているコートは常に「その他」へ）。
-                // 現在割り当てられているコートも、試合中で埋まっていれば「使用中」として表示する。
-                const emptyCourts = courts.filter(c =>
-                  c.isAvailable && !occupiedCourtIds.has(c.courtId));
-                const otherCourts = courts.filter(c =>
-                  !(c.isAvailable && !occupiedCourtIds.has(c.courtId)));
-                return (
-                  <select
-                    value={match.courtId ?? ''}
-                    onChange={e => handleAssignCourt(e.target.value)}
-                    className="input op-sid__select"
-                  >
-                    <option value="">未割当</option>
-                    {emptyCourts.length > 0 && (
-                      <optgroup label="空きコート">
-                        {emptyCourts.map(c => (
-                          <option key={c.courtId} value={c.courtId}>{c.name}</option>
-                        ))}
-                      </optgroup>
-                    )}
-                    {otherCourts.length > 0 && (
-                      <optgroup label="その他（使用中・使用不可）">
-                        {otherCourts.map(c => (
-                          <option key={c.courtId} value={c.courtId}>
-                            {c.name}{occupiedCourtIds.has(c.courtId) ? '（使用中）' : c.isAvailable ? '' : '（使用不可）'}
-                          </option>
-                        ))}
-                      </optgroup>
-                    )}
-                  </select>
-                );
-              })()}
+              {/* コートはダッシュボードと同じコートのマス目から選ぶ（タップで開く） */}
+              <button type="button" className="input op-sid__select op-sid__courtbtn" onClick={() => setCourtGridOpen(true)}>
+                <span>{match.courtId ? `${courts.find(c => c.courtId === match.courtId)?.name ?? ''}番コート` : '未割当（タップして選ぶ）'}</span>
+                <ChevronDown className="w-4 h-4" />
+              </button>
             </div>
 
             {/* セットスコア入力 — コート未選択・未開始でも入力できる */}

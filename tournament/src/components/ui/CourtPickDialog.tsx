@@ -6,12 +6,12 @@
 // どちらから入っても同じ操作になるよう、共通コンポーネントにしている。
 // （以前はドロー側が自動で入るコートを決めてしまい、選べなかった）
 //
-// 表示はコート状況（コートマップ）に合わせて4面ごとのブロックで行を分け、
-// 会場の全コートを並べる。空きコートだけが赤のボタンで選択でき、
-// 試合中・使用しないコートはグレーで選択できない。
+// 表示はダッシュボードのコート表示と同じテニスコートの形のマス目（CourtGrid.tsx）。会場の全コートを並べ、
+// 試合中のコートは種目・選手・経過時間も出す。空きコートだけをタップして選べる。
 // =============================================================================
 
 import { X, Trophy } from 'lucide-react';
+import CourtGrid from './CourtGrid';
 
 export interface CourtPickCourt {
   courtId: string;
@@ -38,18 +38,6 @@ interface CourtPickDialogProps {
   onScoreInput?: () => void;
 }
 
-/** 1ブロックのコート数（コート状況の並びに合わせる） */
-const BLOCK_SIZE = 4;
-
-/** 配列を size ごとのブロックに分割する */
-function chunk<T>(items: T[], size: number): T[][] {
-  const blocks: T[][] = [];
-  for (let i = 0; i < items.length; i += size) {
-    blocks.push(items.slice(i, i + size));
-  }
-  return blocks;
-}
-
 export default function CourtPickDialog({
   eventName,
   roundName,
@@ -60,13 +48,11 @@ export default function CourtPickDialog({
   onClose,
   onScoreInput,
 }: CourtPickDialogProps) {
-  const blocks = chunk(courts, BLOCK_SIZE);
-  const emptyCount = courts.filter(c => c.status === 'empty').length;
 
   return (
     <div className="fixed inset-0 z-[9999] flex items-center justify-center psd-overlay" onClick={onClose} role="dialog" aria-modal="true">
       <div
-        className="psd-panel psd-panel--sm"
+        className="psd-panel psd-panel--md cg-panel"
         onClick={e => e.stopPropagation()}
       >
         <div className="sdlg__head psd-head psd-head--plain">
@@ -89,48 +75,8 @@ export default function CourtPickDialog({
             {player1Name} <span className="text-gray-400 font-normal mx-0.5">vs</span> {player2Name}
           </div>
         </div>
-        <div>
-          <div className="flex items-center justify-between mb-2">
-            <label className="block text-xs font-medium text-gray-500">入れるコートを選択</label>
-            <span className="text-[11px] text-gray-400">空き {emptyCount} / {courts.length}面</span>
-          </div>
-          {courts.length === 0 ? (
-            <p className="text-sm text-gray-400 py-2 text-center">コートが登録されていません。</p>
-          ) : (
-            <div className="space-y-2">
-              {blocks.map((block, bi) => (
-                <div key={bi} className="psd-box psd-courtblock">
-                  <div className="text-[10px] font-bold text-gray-800 mb-1.5 px-0.5">
-                    {block.length > 1
-                      ? `${block[0].name}〜${block[block.length - 1].name}番コート`
-                      : `${block[0].name}番コート`}
-                  </div>
-                  <div className="grid grid-cols-4 gap-2">
-                    {block.map(c => {
-                      const selectable = c.status === 'empty';
-                      return (
-                        <button
-                          key={c.courtId}
-                          onClick={() => selectable && onSelect(c.courtId)}
-                          disabled={!selectable}
-                          className={`psd-court ${selectable ? '' : 'is-off'}`}
-                        >
-                          <span className="text-base font-black leading-none">{c.name}</span>
-                          <span className="text-[9px] font-bold leading-none mt-1 opacity-90">
-                            {c.status === 'empty' ? '空き' : c.status === 'playing' ? '試合中' : '使用不可'}
-                          </span>
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
-              ))}
-            </div>
-          )}
-          {emptyCount === 0 && courts.length > 0 && (
-            <p className="text-sm text-gray-400 py-2 text-center">現在、空きコートがありません。</p>
-          )}
-        </div>
+        {/* コートのマス目（ダッシュボードのコート表示と同じ形。試合中のコートは種目・選手・経過時間も出す） */}
+        <CourtGrid courts={courts} onPick={onSelect} />
 
         {/* コートを決めずに結果だけ入れる導線（コート未選択でもスコア入力できる） */}
         {onScoreInput && (
