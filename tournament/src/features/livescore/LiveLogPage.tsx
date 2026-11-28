@@ -5,7 +5,7 @@
 //   ・CSV（Excel で開ける）・JSON で書き出す
 import { useEffect, useMemo, useState } from 'react';
 import { Download, Loader2, RefreshCw, Search, Trash2, X } from 'lucide-react';
-import { deleteLiveLog, fetchLiveLog, fetchLiveLogs, pointText, type LiveLogFull, type LiveLogPoint, type LiveLogSummary } from './liveLog';
+import { POINT_KINDS, deleteLiveLog, fetchLiveLog, fetchLiveLogs, pointKindLabel, pointText, type LiveLogFull, type LiveLogPoint, type LiveLogSummary } from './liveLog';
 import { siteConfirm } from '../../components/site/siteConfirm';
 
 const hms = (t: number) => new Date(t).toLocaleTimeString('ja-JP', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false });
@@ -17,6 +17,12 @@ const dur = (ms: number) => {
 };
 const setsText = (p: LiveLogPoint) => p.sets.map(([a, b]) => `${a}-${b}`).join(' ');
 const nameOf = (l: LiveLogSummary, side: 1 | 2) => (side === 1 ? l.player1 : l.player2);
+/** 内容を決めた側（エース・ウィナーは取った側、ダブルフォルト・エラーは落とした側） */
+const maker = (p: LiveLogPoint): 1 | 2 | null => {
+  const k = POINT_KINDS.find((x) => x.key === p.kind);
+  if (!k || !p.by) return null;
+  return k.by === 'win' ? p.by : p.by === 1 ? 2 : 1;
+};
 
 function download(name: string, type: string, text: string) {
   const url = URL.createObjectURL(new Blob([text], { type }));
@@ -65,12 +71,12 @@ export default function LiveLogPage() {
   const exportCsv = (l: LiveLogFull) => {
     const maxSets = Math.max(1, ...l.timeline.map((p) => p.sets.length));
     const head = ['日付', '大会名', 'クラス', '回戦', '選手1', '選手2', '番号', '時刻', '動画の経過(秒)', '動画の経過', '試合の経過(秒)',
-      ...Array.from({ length: maxSets }, (_, i) => `第${i + 1}セット`), 'ポイント(選手1)', 'ポイント(選手2)', 'タイブレーク', '取った側', 'サーブ', '試合終了'];
+      ...Array.from({ length: maxSets }, (_, i) => `第${i + 1}セット`), 'ポイント(選手1)', 'ポイント(選手2)', 'タイブレーク', '取った側', 'サーブ', '内容', '内容を決めた側', '試合終了'];
     const start = l.timeline[0]?.t ?? l.started_at;
     const rows = l.timeline.map((p, i) => [l.date, l.tournament_name, l.event_name, l.round_name, l.player1, l.player2, i, hms(p.t),
       Math.round((p.t - zero) / 1000), dur(p.t - zero), Math.round((p.t - start) / 1000),
       ...Array.from({ length: maxSets }, (_, k) => (p.sets[k] ? `${p.sets[k][0]}-${p.sets[k][1]}` : '')),
-      pointText(p, 1), pointText(p, 2), p.stb ? 'STB' : p.tb ? 'TB' : '', p.by ? nameOf(l, p.by) : '', nameOf(l, p.server), p.end ? `${nameOf(l, p.end)} の勝ち` : '']);
+      pointText(p, 1), pointText(p, 2), p.stb ? 'STB' : p.tb ? 'TB' : '', p.by ? nameOf(l, p.by) : '', nameOf(l, p.server), pointKindLabel(p.kind), maker(p) ? nameOf(l, maker(p)!) : '', p.end ? `${nameOf(l, p.end)} の勝ち` : '']);
     download(`${fileBase(l)}.csv`, 'text/csv;charset=utf-8', '﻿' + [head, ...rows].map((r) => r.map(cell).join(',')).join('\r\n') + '\r\n');
   };
   const exportJson = (l: LiveLogFull) => {
@@ -150,9 +156,23 @@ export default function LiveLogPage() {
                 <button className="btn btn--outline llg-btn llg-btn--del" onClick={() => void remove(sel)} aria-label="記録を消す"><Trash2 className="w-4 h-4" /></button>
               </div>
             </div>
+            {/* 内容の集計（付けたポイントだけ。選手ごと） */}
+            {sel.timeline.some((p) => p.kind) && (
+              <div className="llg-stats">
+                <table>
+                  <thead><tr><th /><th>{sel.player1}</th><th>{sel.player2}</th></tr></thead>
+                  <tbody>
+                    {POINT_KINDS.map((k) => {
+                      const c = (side: 1 | 2) => sel.timeline.filter((p) => p.kind === k.key && maker(p) === side).length;
+                      return <tr key={k.key}><th>{k.label}</th><td>{c(1)}</td><td>{c(2)}</td></tr>;
+                    })}
+                  </tbody>
+                </table>
+              </div>
+            )}
             <div className="llg-table-wrap">
               <table className="llg-table">
-                <thead><tr><th>#</th><th>時刻</th><th>動画</th><th>セット</th><th>ポイント</th><th>取った側</th><th>サーブ</th></tr></thead>
+                <thead><tr><th>#</th><th>時刻</th><th>動画</th><th>セット</th><th>ポイント</th><th>取った側</th><th>内容</th><th>サーブ</th></tr></thead>
                 <tbody>
                   {sel.timeline.map((p, i) => (
                     <tr key={i} className={p.end ? 'is-end' : ''}>
@@ -162,6 +182,7 @@ export default function LiveLogPage() {
                       <td>{setsText(p)}</td>
                       <td>{pointText(p, 1)}-{pointText(p, 2)}{p.stb ? ' STB' : p.tb ? ' TB' : ''}</td>
                       <td>{p.by ? nameOf(sel, p.by).split(/\s*\/\s*/).map((n) => n.split(/[\s\u3000]/)[0]).join('・') : '開始'}{p.end ? '（勝ち）' : ''}</td>
+                      <td className="llg-table__k">{pointKindLabel(p.kind)}</td>
                       <td>{nameOf(sel, p.server).split(/\s*\/\s*/).map((n) => n.split(/[\s\u3000]/)[0]).join('・')}</td>
                     </tr>
                   ))}

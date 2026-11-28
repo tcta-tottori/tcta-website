@@ -1270,3 +1270,10 @@ html.is-lite .mqt.is-run .mqt__track { animation: none; }
 .llg-table td:first-child { color: var(--gray-500); }
 .llg-table__v { font-weight: 700; color: var(--red); }
 .llg-table tr.is-end td { background: #FCE8E9; font-weight: 700; }
+.llg-table__k { font-weight: 700; color: var(--ink); }
+.llg-stats { padding: 10px 14px; border-top: 1px solid var(--gray-100); overflow-x: auto; }
+.llg-stats table { border-collapse: collapse; font: 400 13px/1.4 var(--fjp); }
+.llg-stats th, .llg-stats td { padding: 5px 10px; border-bottom: 1px solid var(--gray-100); text-align: center; white-space: nowrap; }
+.llg-stats thead th { font-weight: 700; color: var(--gray-600); }
+.llg-stats tbody th { text-align: left; font-weight: 700; }
+.llg-stats td { font: 700 15px/1.2 var(--flt); }

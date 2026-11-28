@@ -542,3 +542,13 @@ button.dl-alltools__rules { cursor: pointer; text-decoration: underline; text-de
 .dl-alltools__rules > span { flex: 1; min-width: 0; }
 .dl-alltools__edit { flex: none; display: inline-flex; align-items: center; gap: 4px; height: 30px; padding: 0 10px; border: 1px solid var(--gray-300); border-radius: var(--radius); background: var(--white); font: 700 12px/1 var(--fjp); color: var(--ink); cursor: pointer; }
 .dl-alltools__edit svg { width: 13px; height: 13px; }
+
+/* ライブスコア：直前のポイントの内容（任意。LiveScorePage.tsx） */
+.dls-kind { margin: 0 0 10px; padding: 10px 12px; border: 1px solid var(--gray-200); border-radius: var(--radius); background: var(--white); }
+.dls-kind__lead { margin: 0 0 8px; font: 700 12.5px/1.5 var(--fjp); color: var(--gray-600); }
+.dls-kind__lead b { color: var(--ink); }
+.dls-kind__lead small { margin-left: 6px; padding: 1px 6px; border: 1px solid var(--gray-300); border-radius: var(--radius); font-size: 10.5px; color: var(--gray-500); }
+.dls-kind__btns { display: flex; flex-wrap: wrap; gap: 6px; }
+.dls-kind__btn { min-height: 40px; padding: 6px 12px; border: 1px solid var(--gray-300); border-radius: 999px; background: var(--white); font: 700 13px/1.2 var(--fjp); color: var(--ink); cursor: pointer; }
+.dls-kind__btn.is-on { border-color: var(--ink); background: var(--ink); color: #fff; }
+@media (hover: hover) { .dls-kind__btn:not(.is-on):hover { border-color: var(--gray-500); } }

@@ -25,7 +25,20 @@ export interface LiveLogPoint {
   by: 1 | 2 | null;
   /** 試合が終わった行 */
   end?: 1 | 2;
+  /** このポイントの内容（任意。サービスエース・アンフォーストエラーなど。POINT_KINDS） */
+  kind?: PointKind;
 }
+
+/** ポイントの内容（任意で付ける）。by … そのポイントを決めた側（取った側 win／落とした側 lose） */
+export const POINT_KINDS = [
+  { key: 'ace', label: 'サービスエース', by: 'win' },
+  { key: 'df', label: 'ダブルフォルト', by: 'lose' },
+  { key: 'winner', label: 'ウィナー', by: 'win' },
+  { key: 'ue', label: 'アンフォーストエラー', by: 'lose' },
+  { key: 'fe', label: 'フォースドエラー', by: 'lose' },
+] as const;
+export type PointKind = typeof POINT_KINDS[number]['key'];
+export const pointKindLabel = (k?: string) => POINT_KINDS.find((x) => x.key === k)?.label ?? '';
 
 interface Stored { id: string; startedAt: number; timeline: LiveLogPoint[] }
 
@@ -77,6 +90,23 @@ export function recordLivePoint(live: LiveScore, next: ScoreState): void {
   else v.timeline.push(row);
   store(live, v);
   scheduleUpload({ ...live, ...next }, next.status === 'finished' ? 0 : 4000);
+}
+
+/** 直前のポイント（最後の行。点の入っていない最初の行なら null） */
+export function lastLivePoint(live: LiveScore): LiveLogPoint | null {
+  const v = load(live);
+  const last = v.timeline[v.timeline.length - 1];
+  return last && last.by ? last : null;
+}
+
+/** 直前のポイントに内容を付ける（null で外す）。数秒後にデータベースへ送る */
+export function tagLastLivePoint(live: LiveScore, kind: PointKind | null): void {
+  const v = load(live);
+  const last = v.timeline[v.timeline.length - 1];
+  if (!last || !last.by) return;
+  if (kind) last.kind = kind; else delete last.kind;
+  store(live, v);
+  scheduleUpload(live, 3000);
 }
 
 /** データベースへ送る（ms 後。連続した点はまとめて送る） */

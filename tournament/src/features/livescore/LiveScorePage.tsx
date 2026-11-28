@@ -27,6 +27,7 @@ import { useNow } from './useNow';
 import { usePlayerNumbers } from './usePlayerNumbers';
 import { formatCourtLabel } from './courtLabel';
 import { siteConfirm } from '../../components/site/siteConfirm';
+import { POINT_KINDS, lastLivePoint, tagLastLivePoint, type PointKind } from './liveLog';
 
 /** 状態から ScoreState 部分だけを取り出す */
 function toState(live: LiveScore): ScoreState {
@@ -98,6 +99,16 @@ export default function LiveScorePage() {
     }
     return () => { cancelled = true; void sentinel?.release().catch(() => {}); };
   }, []);
+
+  // 直前のポイントの内容（任意。サービスエース・アンフォーストエラーなど。付けなくても進められる）
+  const [tagVer, setTagVer] = useState(0);
+  const lastPoint = live ? lastLivePoint(live) : null;
+  void tagVer;
+  const setPointKind = (k: PointKind) => {
+    if (!live || !lastPoint) return;
+    tagLastLivePoint(live, lastPoint.kind === k ? null : k);
+    setTagVer((v) => v + 1);
+  };
 
   const pushHistory = useCallback((state: ScoreState) => {
     historyRef.current = [...historyRef.current.slice(-49), JSON.parse(JSON.stringify(state))];
@@ -294,6 +305,22 @@ export default function LiveScorePage() {
             <p className="text-[11px] text-gray-400 text-center leading-relaxed">
               結果は対戦表・ドローへ反映済みです。<br />観戦ページには FINAL 表示でしばらく残ります。
             </p>
+          </div>
+        )}
+
+        {/* 直前のポイントの内容（任意）。タップで付ける・もう一度タップで外す */}
+        {lastPoint && (
+          <div className="dls-kind" role="group" aria-label="直前のポイントの内容">
+            <p className="dls-kind__lead">
+              直前のポイント（<b>{(lastPoint.by === 1 ? live.player1Name : live.player2Name).split(/\s*\/\s*/).map(n => n.split(/[\s\u3000]/)[0]).join('・')}</b> が取得）の内容<small>任意</small>
+            </p>
+            <div className="dls-kind__btns">
+              {POINT_KINDS.map(k => (
+                <button key={k.key} type="button" className={`dls-kind__btn ${lastPoint.kind === k.key ? 'is-on' : ''}`} aria-pressed={lastPoint.kind === k.key} onClick={() => setPointKind(k.key)}>
+                  {k.label}
+                </button>
+              ))}
+            </div>
           </div>
         )}
 
