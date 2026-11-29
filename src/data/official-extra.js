@@ -282,6 +282,22 @@ export const EXTRA_DRAW_NOTICES = {
   ],
 };
 
+// 大会のページ（event-<slug>.html）のいちばん上に出すお知らせ（落とし物など。写真つき可。id はページ内の位置 #id）
+export const EXTRA_EVENT_NOTICES = {
+  // 鳥取県テニス選手権 ダブルス（11/29）：大会本部に置いてあった落とし物（黒い中綿のフード付きジャケット）
+  'r8-no18': [
+    {
+      id: 'lost',
+      head: '落とし物のお知らせ',
+      lines: [
+        '11月29日（日）の鳥取県テニス選手権 ダブルスで、大会本部に黒いジャケット（フード付き・中綿。背中に白い「CAPTURE」の文字）が置いてありました。',
+        '鳥取県民体育館の受付でお預かりしています。お心当たりの方は、県民体育館の受付でお受け取りください。',
+      ],
+      image: { src: 'assets/img/events/r8-no18/lost-01.webp', w: 1200, h: 901, alt: '落とし物の黒いジャケット（背中に白い CAPTURE の文字）' },
+    },
+  ],
+};
+
 export const EXTRA_WINNERS = {
   // 鳥取県テニス選手権 ダブルス（11/29）：決勝まで終わった種目（大会運営システムの結果のとおり）
   'r8-no18': [
@@ -438,6 +454,7 @@ export const EXTRA_CARDS = [
 ];
 
 export const EXTRA_NEWS = [
+  { slug: 'official-20261129-kensen-d-lost', date: '2026-11-29', createdAt: '2026-11-29T15:40:00+09:00', category: '大会', important: true, title: '落とし物のお知らせ（11/29 鳥取県テニス選手権ダブルス・黒いジャケット）', href: 'event-r8-no18.html#lost' },
   { slug: 'official-20261127-osaka-outline', date: '2026-11-27', createdAt: '2026-11-27T12:00:00+09:00', category: '大会', title: '第54回尾坂杯鳥取室内テニス大会の要項を掲載しました（前期ダブルス 12/11・後期シングルス 2/5 締切）', href: 'event-r8-no19.html' },
   { slug: 'official-20261125-shicho-result', date: '2026-11-25', createdAt: '2026-11-25T09:15:00+09:00', category: '大会', title: '第41回鳥取市長杯テニス大会（11/23）の結果を掲載しました', href: 'event-r8-shicho.html#result' },
   { slug: 'official-20261125-prince-youtube', date: '2026-11-25', createdAt: '2026-11-25T07:00:00+09:00', category: '大会', title: '2026 プリンスオープン チーム対抗戦（11/22）の動画を YouTube で公開しました', href: 'event-r8-prince-open.html#result' },

@@ -6374,3 +6374,9 @@ body.jsrv .cal__month.is-bg .cal__bg { animation: cal-bg .6s cubic-bezier(.34, 1
 @media (prefers-reduced-motion: reduce) {
   body.jsrv .cal__bg, body.jsrv .cal__month.is-bg .cal__bg { opacity: 1; animation: none; }
 }
+/* 大会ページの上のお知らせ（落とし物など。写真つき。event-[slug].html.astro） */
+.event-notice { margin-bottom: 32px; }
+.event-notice__body { display: grid; gap: 14px; }
+.event-notice__img { display: block; border-radius: 8px; overflow: hidden; }
+.event-notice__img img { display: block; width: 100%; height: auto; }
+@media (min-width: 768px) { .event-notice__body { grid-template-columns: 280px 1fr; align-items: start; gap: 20px; } }
