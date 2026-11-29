@@ -6376,7 +6376,8 @@ body.jsrv .cal__month.is-bg .cal__bg { animation: cal-bg .6s cubic-bezier(.34, 1
 }
 /* 独立したお知らせのページ（落とし物など。notice-[id].html.astro） */
 .notice-page { display: grid; gap: 28px; }
-.notice-page__img .gallery__item { display: block; border-radius: 10px; overflow: hidden; }
+.notice-page__img.gallery { display: block; }
+.notice-page__img .gallery__item { display: block; width: 100%; border-radius: 10px; overflow: hidden; }
 .notice-page__img img { display: block; width: 100%; height: auto; }
 .notice-page__text { margin: 0 0 12px; font: 400 16px/1.9 var(--fjp); color: var(--gray-800); }
 @media (min-width: 900px) { .notice-page { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: start; } }
