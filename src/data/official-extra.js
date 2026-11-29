@@ -233,6 +233,7 @@ export const EXTRA_MATERIALS = {
         { src: 'assets/img/events/r8-no18/result-01.webp', label: '一般男子ダブルス', w: 2232, h: 1498 },
         { src: 'assets/img/events/r8-no18/result-02.webp', label: '男子45歳以上ダブルス', w: 2032, h: 892 },
         { src: 'assets/img/events/r8-no18/result-04.webp', label: '一般女子ダブルス', w: 2170, h: 1058 },
+        { src: 'assets/img/events/r8-no18/result-05.webp', label: '女子45歳以上ダブルス', w: 1760, h: 776 }, // 3ペアのリーグで1ペア欠場、2ペアの決勝1試合になったのでトーナメント（決勝）として描いた
       ],
       pdfs: [],
     },
@@ -286,6 +287,8 @@ export const EXTRA_WINNERS = {
     { category: '男子45歳以上ダブルス', award: '準優勝', name: '金澤・川瀬 ペア' },
     { category: '一般女子ダブルス', award: '優勝', name: '楠瀬・赤井 ペア' },
     { category: '一般女子ダブルス', award: '準優勝', name: '遠藤・岩本 ペア' },
+    { category: '女子45歳以上ダブルス', award: '優勝', name: '谷口・小見山 ペア' },
+    { category: '女子45歳以上ダブルス', award: '準優勝', name: '山根・山方 ペア' },
   ],
   // 第41回市長杯（11/23）：対戦成績表・ドローの記録のとおり（男子A級・女子B級は3位まで）
   'r8-shicho': [
