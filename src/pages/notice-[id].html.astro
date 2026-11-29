@@ -1,0 +1,55 @@
+---
+// 独立したお知らせのページ（落とし物など）。中身は official-extra.js の EXTRA_NOTICE_PAGES。
+// お知らせ（EXTRA_NEWS）の href を notice-<id>.html にして飛ばす
+import Base from '../layouts/Base.astro';
+import { EXTRA_NOTICE_PAGES } from '../data/official-extra.js';
+
+const id = Astro.params.id;
+const n = EXTRA_NOTICE_PAGES[id];
+if (!n) return Astro.rewrite('/404');
+const day = n.date.replace(/-/g, '.');
+const title = `${n.title}｜鳥取市テニス協会`;
+const description = n.lines[0];
+---
+
+<Base title={title} description={description}>
+  <section class="page-head">
+    <span class="ghost" aria-hidden="true">NOTICE</span>
+    <div class="container">
+      <nav class="breadcrumb" aria-label="パンくず">
+        <a href="index.html">ホーム</a><span class="breadcrumb__sep" aria-hidden="true">›</span><span aria-current="page">{n.title}</span>
+      </nav>
+      <div class="page-title-row fu">
+        <span class="sec-head__mark" aria-hidden="true"></span>
+        <div>
+          <p class="page-title__en">Notice ・ {day}</p>
+          <h1 class="page-title">{n.title}</h1>
+        </div>
+      </div>
+      {n.sub && <p class="page-lead fu" style="animation-delay:.15s">{n.sub}</p>}
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container container--result">
+      <div class="notice-page rv">
+        {n.image && (
+          <div class="gallery notice-page__img">
+            <a class="gallery__item" href={n.image.src} aria-label="写真を全画面で見る"><img src={n.image.src} alt={n.image.alt} width={n.image.w} height={n.image.h} decoding="async"></a>
+          </div>
+        )}
+        <div class="notice-page__body">
+          {n.lines.map((l) => <p class="notice-page__text">{l}</p>)}
+          {n.info?.length > 0 && (
+            <div class="deflist mt-24">
+              {n.info.map(([k, v]) => <div class="deflist__row"><div class="deflist__key">{k}</div><div class="deflist__val">{v}</div></div>)}
+            </div>
+          )}
+        </div>
+      </div>
+      <div class="btn-stack rv" style="margin-top:56px">
+        <a class="btn btn--outline" href="index.html">ホームへ <span class="ln-arrow" aria-hidden="true"></span></a>
+      </div>
+    </div>
+  </section>
+</Base>

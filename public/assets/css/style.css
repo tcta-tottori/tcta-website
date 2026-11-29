@@ -6374,9 +6374,9 @@ body.jsrv .cal__month.is-bg .cal__bg { animation: cal-bg .6s cubic-bezier(.34, 1
 @media (prefers-reduced-motion: reduce) {
   body.jsrv .cal__bg, body.jsrv .cal__month.is-bg .cal__bg { opacity: 1; animation: none; }
 }
-/* 大会ページの上のお知らせ（落とし物など。写真つき。event-[slug].html.astro） */
-.event-notice { margin-bottom: 32px; }
-.event-notice__body { display: grid; gap: 14px; }
-.event-notice__img { display: block; border-radius: 8px; overflow: hidden; }
-.event-notice__img img { display: block; width: 100%; height: auto; }
-@media (min-width: 768px) { .event-notice__body { grid-template-columns: 280px 1fr; align-items: start; gap: 20px; } }
+/* 独立したお知らせのページ（落とし物など。notice-[id].html.astro） */
+.notice-page { display: grid; gap: 28px; }
+.notice-page__img .gallery__item { display: block; border-radius: 10px; overflow: hidden; }
+.notice-page__img img { display: block; width: 100%; height: auto; }
+.notice-page__text { margin: 0 0 12px; font: 400 16px/1.9 var(--fjp); color: var(--gray-800); }
+@media (min-width: 900px) { .notice-page { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: start; } }
