@@ -72,6 +72,7 @@ export const NEWS_KINDS = [
   { key: 'survey', label: 'アンケート' },
   { key: 'event', label: 'イベント' },
   { key: 'cancel', label: '中止・延期' },
+  { key: 'lost', label: '落とし物' },
   { key: 'junior', label: 'ジュニア' },
   { key: 'tournament', label: '大会' },
   { key: 'info', label: 'お知らせ' },
@@ -80,6 +81,7 @@ export const NEWS_KIND_LABEL = Object.fromEntries(NEWS_KINDS.map((k) => [k.key, 
 
 /**
  * お知らせ1件の種類。
+ *   落とし物   … 行き先が notice-lost…、題名に「落とし物」「忘れ物」（重要の帯に出すものでも、こちらを優先）
  *   中止・延期 … 重要（目立たせる）のもの、題名に「中止」「延期」
  *   アンケート … 行き先が survey.html、題名に「アンケート」
  *   結果       … 行き先が result-…／#result、題名に「結果」
@@ -92,6 +94,7 @@ export const NEWS_KIND_LABEL = Object.fromEntries(NEWS_KINDS.map((k) => [k.key, 
 export function newsKind({ title = '', href = '', category = 'info', important = false }) {
   const t = String(title);
   const h = String(href);
+  if (/^notice-lost/.test(h) || /落とし物|忘れ物/.test(t)) return 'lost';
   if (important || /中止|延期/.test(t)) return 'cancel';
   if (/^survey/.test(h) || /アンケート/.test(t)) return 'survey';
   if (/^result-|#result/.test(h) || /結果/.test(t)) return 'result';

@@ -1942,6 +1942,7 @@ body.jsrv .ghost.on { opacity: 1; transform: translateY(-50%); }
 .news-cat--survey { background: #E8F6EE; color: #1B6B3E; border-color: rgba(27, 107, 62, .3); }
 .news-cat--event { background: #EAF1FB; color: #1F4E8C; border-color: rgba(31, 78, 140, .3); }
 .news-cat--cancel { background: var(--red); color: #fff; }
+.news-cat--lost { background: #FFF4E0; color: #8A4B00; border-color: rgba(176, 101, 0, .35); }
 .news-cat--tournament, .news-cat--junior, .news-cat--info { background: var(--white); color: var(--gray-600); border-color: var(--gray-300); }
 
 @media (min-width: 768px) {
