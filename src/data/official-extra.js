@@ -227,6 +227,23 @@ export const EXTRA_MATERIALS = {
       pdfs: [{ src: 'assets/pdf/events/r8-no18/R8県選ダブルスドロー（訂正版2）.pdf', label: 'R8県選ダブルス ドロー（訂正版）', kb: 348 }],
     },
     entry: { images: [], pdfs: [{ src: 'assets/pdf/events/r8-no18/令和8年県選ダブルス申込用紙.pdf', label: '申込用紙', kb: 104 }] },
+    // 結果（2026.11.29。大会運営システムの結果画像。決勝まで終わった種目から順に足す）
+    result: {
+      images: [
+        { src: 'assets/img/events/r8-no18/result-01.webp', label: '一般男子ダブルス', w: 2232, h: 1498 },
+        { src: 'assets/img/events/r8-no18/result-02.webp', label: '男子45歳以上ダブルス', w: 2032, h: 892 },
+        { src: 'assets/img/events/r8-no18/result-04.webp', label: '一般女子ダブルス', w: 2170, h: 1058 },
+      ],
+      pdfs: [],
+    },
+    // 優勝ペアの写真（表彰状を持って）
+    photo: {
+      images: [
+        { src: 'assets/img/events/r8-no18/photo-01.webp', label: '男子45歳以上ダブルス 優勝 井崎・渡辺 ペア', w: 1050, h: 1400, after: 'result-02' },
+        { src: 'assets/img/events/r8-no18/photo-02.webp', label: '一般女子ダブルス 優勝 楠瀬・赤井 ペア', w: 1050, h: 1400, after: 'result-04' },
+      ],
+      pdfs: [],
+    },
   },
 };
 
@@ -261,6 +278,15 @@ export const EXTRA_DRAW_NOTICES = {
 };
 
 export const EXTRA_WINNERS = {
+  // 鳥取県テニス選手権 ダブルス（11/29）：決勝まで終わった種目（大会運営システムの結果のとおり）
+  'r8-no18': [
+    { category: '一般男子ダブルス', award: '優勝', name: '岸本・安田 ペア' },
+    { category: '一般男子ダブルス', award: '準優勝', name: '平木・山本 ペア' },
+    { category: '男子45歳以上ダブルス', award: '優勝', name: '井崎・渡辺 ペア' },
+    { category: '男子45歳以上ダブルス', award: '準優勝', name: '金澤・川瀬 ペア' },
+    { category: '一般女子ダブルス', award: '優勝', name: '楠瀬・赤井 ペア' },
+    { category: '一般女子ダブルス', award: '準優勝', name: '遠藤・岩本 ペア' },
+  ],
   // 第41回市長杯（11/23）：対戦成績表・ドローの記録のとおり（男子A級・女子B級は3位まで）
   'r8-shicho': [
     { category: '男子A級シングルス', award: '優勝', name: '小川 拓' },
