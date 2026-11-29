@@ -1535,6 +1535,28 @@
     window.addEventListener('resize', request);
   }
 
+  /* ---------- 入会誘導の動画（.cta__video。全ページ共通の Cta.astro） ----------
+     画面に近づいたら読み込んで、見えているあいだだけ再生する（くり返し）。読み込めたら写真の上に重ねて出す。
+     軽量モード・動きを減らす設定では読み込まず、写真のまま */
+  function initCtaVideo() {
+    var v = document.querySelector('.cta__video');
+    if (!v) return;
+    if (reduceMotion || !('IntersectionObserver' in window)) { v.parentNode.removeChild(v); return; }
+    var loaded = false;
+    new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (e.isIntersecting) {
+          if (!loaded) {
+            loaded = true;
+            v.src = v.getAttribute('data-src');
+            v.addEventListener('playing', function () { v.classList.add('is-ready'); }, { once: true });
+          }
+          var p = v.play(); if (p && p.catch) p.catch(function () {});
+        } else if (loaded) v.pause();
+      });
+    }, { rootMargin: '200px 0px' }).observe(v);
+  }
+
   /* ---------- トップの動画（.hero__video） ----------
      動きを減らす設定では止めて最初のコマ（poster）のままにする。画面の外に出たら止め、戻ったら再生する */
   function initHeroVideo() {
@@ -2904,6 +2926,7 @@
     // initFooterDeco(); フッターの四角は動かさない（重さの原因になっていたため。2026.11.22）
     initLogoFooter();
     initHeroVideo();
+    initCtaVideo();
     initStickyHero();
     initToday();
     initCarousel();
