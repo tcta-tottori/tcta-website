@@ -232,6 +232,7 @@ export const EXTRA_MATERIALS = {
       images: [
         { src: 'assets/img/events/r8-no18/result-01.webp', label: '一般男子ダブルス', w: 2232, h: 1498 },
         { src: 'assets/img/events/r8-no18/result-02.webp', label: '男子45歳以上ダブルス', w: 2032, h: 892 },
+        { src: 'assets/img/events/r8-no18/result-03.webp', label: '男子65歳以上ダブルス', w: 2422, h: 1382 }, // 決勝は運営システムで「試合中」のままだったため、届いた結果（3-6 勝井・岡田）を入れて描いた
         { src: 'assets/img/events/r8-no18/result-04.webp', label: '一般女子ダブルス', w: 2170, h: 1058 },
         { src: 'assets/img/events/r8-no18/result-05.webp', label: '女子45歳以上ダブルス', w: 1760, h: 776 }, // 3ペアのリーグで1ペア欠場、2ペアの決勝1試合になったのでトーナメント（決勝）として描いた
       ],
@@ -287,6 +288,8 @@ export const EXTRA_WINNERS = {
     { category: '一般男子ダブルス', award: '準優勝', name: '平木・山本 ペア' },
     { category: '男子45歳以上ダブルス', award: '優勝', name: '井崎・渡辺 ペア' },
     { category: '男子45歳以上ダブルス', award: '準優勝', name: '金澤・川瀬 ペア' },
+    { category: '男子65歳以上ダブルス', award: '優勝', name: '勝井・岡田 ペア' },
+    { category: '男子65歳以上ダブルス', award: '準優勝', name: '大村・岸野 ペア' },
     { category: '一般女子ダブルス', award: '優勝', name: '楠瀬・赤井 ペア' },
     { category: '一般女子ダブルス', award: '準優勝', name: '遠藤・岩本 ペア' },
     { category: '女子45歳以上ダブルス', award: '優勝', name: '谷口・小見山 ペア' },
