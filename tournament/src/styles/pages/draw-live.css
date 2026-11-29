@@ -552,3 +552,29 @@ button.dl-alltools__rules { cursor: pointer; text-decoration: underline; text-de
 .dls-kind__btn { min-height: 40px; padding: 6px 12px; border: 1px solid var(--gray-300); border-radius: 999px; background: var(--white); font: 700 13px/1.2 var(--fjp); color: var(--ink); cursor: pointer; }
 .dls-kind__btn.is-on { border-color: var(--ink); background: var(--ink); color: #fff; }
 @media (hover: hover) { .dls-kind__btn:not(.is-on):hover { border-color: var(--gray-500); } }
+
+/* コートマップの表示切り替え（ブロック／写真） */
+.dld-mapmode { display: inline-flex; border: 1px solid var(--ink); border-radius: var(--radius); overflow: hidden; }
+.dld-mapmode button { padding: 5px 10px; font: 700 12px/1 var(--fjp); color: var(--ink); background: var(--white); cursor: pointer; }
+.dld-mapmode button + button { border-left: 1px solid var(--ink); }
+.dld-mapmode button.is-on { background: var(--ink); color: var(--white); }
+/* 写真のコートマップ（CourtAerialMap.tsx） */
+.dam { margin: 0 auto; max-width: 480px; }
+.dam.is-wide { max-width: 1100px; }
+.dam__svg { display: block; width: 100%; height: auto; border-radius: var(--radius); background: var(--gray-200); }
+.dam-c polygon { fill: rgba(255, 255, 255, .12); stroke: var(--red); stroke-width: 3; stroke-linejoin: round; transition: fill .15s; }
+.dam-c[role="button"] { cursor: pointer; outline: none; }
+.dam-c text { paint-order: stroke; stroke: rgba(0, 0, 0, .55); stroke-width: 3px; fill: #fff; pointer-events: none; }
+.dam-c__no { font: 900 24px/1 var(--flt); }
+.dam-c__sub { font: 700 11px/1 var(--fjp); }
+.dam-c.is-playing polygon { fill: rgba(216, 35, 42, .62); stroke: #ff3b43; }
+.dam-c.is-over polygon { fill: rgba(216, 35, 42, .85); stroke-dasharray: 6 3; }
+.dam-c.is-ready polygon { fill: rgba(60, 60, 60, .45); }
+.dam-c.is-unavailable polygon, .dam-c.is-none polygon { fill: rgba(0, 0, 0, .45); stroke: rgba(255, 255, 255, .7); stroke-width: 2; stroke-dasharray: 5 4; }
+.dam-c.is-none text { fill: rgba(255, 255, 255, .55); }
+@media (hover: hover) { .dam-c[role="button"]:hover polygon { fill: rgba(216, 35, 42, .35); } .dam-c.is-playing[role="button"]:hover polygon { fill: rgba(216, 35, 42, .8); } }
+.dam-c:focus-visible polygon, .dam-c.is-sel polygon { stroke: #fff; stroke-width: 5; }
+.dam-hq rect { fill: var(--ink); stroke: #fff; stroke-width: 1.5; }
+.dam-hq text { font: 700 13px/1 var(--fjp); fill: #fff; }
+.dam__credit { margin: 6px 0 0; font: 400 11px/1.5 var(--fjp); color: var(--gray-500); }
+.dam__off { margin: 4px 0 0; font: 700 12px/1.5 var(--fjp); color: var(--gray-600); }

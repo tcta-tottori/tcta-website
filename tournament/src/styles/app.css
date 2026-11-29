@@ -1192,13 +1192,41 @@ html.is-lite .mqt.is-run .mqt__track { animation: none; }
 .esh-league:not(.is-narrow) > .esh-slot + .esh-slot { box-shadow: inset 1px 0 0 var(--ink); }
 
 /* コートのマス目（CourtGrid.tsx）。ダッシュボードのコート表示と同じテニスコートの形。コート選択・スコア入力のコート欄で使う */
-.cg-panel .psd-body { max-height: min(78dvh, 720px); overflow-y: auto; }
+.cg-panel .psd-body { max-height: min(84dvh, 760px); overflow-y: auto; }
+/* コートを選ぶ画面は、広い画面ではコートマップの並び（縦の列）が入る幅に広げる */
+@media (min-width: 900px) { .psd-panel.cg-panel { max-width: 860px; } }
 .cg-sum { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin: 0 0 8px; font: 700 12px/1.4 var(--fjp); color: var(--gray-500); }
 .cg-sum b { font-size: 14px; color: var(--red); }
 .cg-sum span { margin-left: auto; font-weight: 400; }
 .cg-none { margin: 0; padding: 12px; text-align: center; font: 400 13px/1.5 var(--fjp); color: var(--gray-500); }
+/* コートマップと同じ並び。狭い幅：4 面ずつのまとまりを縦に積む（横 4 面）。広い幅：まとまりを縦の列に（上が大きい番号） */
+.cgm { container-type: inline-size; }
+.cgm__row { display: flex; flex-direction: column; gap: 8px; }
+.cgm__part { display: flex; flex-direction: column; gap: 8px; }
+.cgm-blk { padding: 6px; background: var(--gray-050); border: 1px solid var(--gray-200); border-radius: var(--radius); }
+.cgm-blk__label { margin: 0 0 5px; font: 700 11px/1 var(--flt); letter-spacing: .06em; color: var(--gray-600); }
+.cgm-blk__desc { display: none; }
+.cgm-hq { display: flex; align-items: center; gap: 8px; font: 700 12px/1 var(--fjp); color: var(--ink); }
+.cgm-hq::before, .cgm-hq::after { content: ''; flex: 1; height: 1px; background: var(--gray-300); }
+.cgm-hq i { width: 8px; height: 8px; background: var(--red); }
+.cgm-hq span { padding: 5px 10px; border: 1px solid var(--ink); background: var(--white); }
 .cg { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
-@media (min-width: 560px) { .cg { grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px; } }
+.cg-c__lines--h { display: none; }
+@container (min-width: 640px) {
+  .cgm__row { flex-direction: row; justify-content: center; gap: 8px; }
+  .cgm__part { display: contents; }
+  .cgm-blk { flex: 0 1 190px; min-width: 0; }
+  .cgm-blk__label { text-align: center; }
+  .cgm-blk__asc { display: none; }
+  .cgm-blk__desc { display: inline; }
+  .cg { display: flex; flex-direction: column-reverse; gap: 6px; }
+  .cg .cg-c { aspect-ratio: 1.5 / 1; }
+  .cg-c__lines--v { display: none; }
+  .cg-c__lines--h { display: block; }
+  .cgm-hq { flex: 0 0 auto; flex-direction: column; justify-content: flex-end; align-self: stretch; padding-bottom: 8px; }
+  .cgm-hq::before, .cgm-hq::after { display: none; }
+  .cgm-hq span { writing-mode: vertical-rl; padding: 12px 6px; }
+}
 .cg-c { position: relative; display: flex; flex-direction: column; justify-content: space-between; aspect-ratio: 1 / 1.45; padding: 5px 4px; overflow: hidden; border: 2px solid var(--gray-300); border-radius: var(--radius); background: var(--white); color: var(--ink); text-align: center; cursor: pointer; transition: transform .1s, box-shadow .15s; }
 .cg-c__lines { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .cg-c__lines rect, .cg-c__lines path { fill: none; stroke: rgba(166, 166, 166, .3); stroke-width: 1; }

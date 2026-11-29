@@ -10,6 +10,7 @@ import TeamLiveCourtView from '../team/TeamLiveCourtView';
 import type { Match, Court } from '../../db/database';
 import { sortEventsByClass } from '../data/eventOrder';
 import UsedCourtsDialog from '../../components/ui/UsedCourtsDialog';
+import CourtAerialMap from './CourtAerialMap';
 import {
   BarChart2, Play, CheckCircle, Clock, Users,
   AlertCircle, Timer, Radio, MapPin,
@@ -410,6 +411,11 @@ function LiveDashboardInner({ view }: { view: 'dashboard' | 'map' }) {
   const isMap = view === 'map';
   /** 使用コートの修正（コートマップの見出しの右から） */
   const [usedCourtsOpen, setUsedCourtsOpen] = useState(false);
+  // コートマップの表示：ブロック（コートの形のマス）／写真（会場の航空写真に赤枠）。最後に選んだほうを覚える
+  const [mapMode, setMapModeState] = useState<'blocks' | 'photo'>(() => {
+    try { return localStorage.getItem('courtMapMode') === 'photo' ? 'photo' : 'blocks'; } catch { return 'blocks'; }
+  });
+  const setMapMode = (m: 'blocks' | 'photo') => { setMapModeState(m); try { localStorage.setItem('courtMapMode', m); } catch { /* 保存できなくても表示は切り替える */ } };
   const currentTournamentId = useAppStore(state => state.currentTournamentId);
   const matchDuration = useAppStore(state => state.scheduleConfig.matchDuration);
   const [selectedCourtId, setSelectedCourtId] = useState<string | null>(null);
@@ -600,8 +606,8 @@ function LiveDashboardInner({ view }: { view: 'dashboard' | 'map' }) {
     return blocks;
   }, [courtStatusList]);
 
-  // HQ position: after block index 1 (between courts 5-8 and 9-12) for 16-court venues
-  const hqAfterBlock = courtBlocks.length >= 4 ? 1 : -1;
+  // 本部の位置：会場と同じく 8 番と 9 番の間（8 番で終わるまとまりの後）。5〜16 の 12 面でも出る
+  const hqAfterBlock = courtBlocks.findIndex((b, i) => i < courtBlocks.length - 1 && b[b.length - 1]?.court.name.replace(/[^\d]/g, '') === '8');
 
   // -- Event progress --
   const eventProgress = useMemo(() => {
@@ -742,10 +748,24 @@ function LiveDashboardInner({ view }: { view: 'dashboard' | 'map' }) {
               {courtStats.unavailable > 0 && (
                 <span><i className="is-off" />不可 {courtStats.unavailable}</span>
               )}
+              <span className="dld-mapmode" role="group" aria-label="表示の切り替え">
+                <button type="button" className={mapMode === 'blocks' ? 'is-on' : ''} aria-pressed={mapMode === 'blocks'} onClick={() => setMapMode('blocks')}>ブロック</button>
+                <button type="button" className={mapMode === 'photo' ? 'is-on' : ''} aria-pressed={mapMode === 'photo'} onClick={() => setMapMode('photo')}>写真</button>
+              </span>
               <button type="button" className="dld-usedcourts" onClick={() => setUsedCourtsOpen(true)}><MapPin className="w-3.5 h-3.5" />使用コートを修正</button>
             </div>
           )}
         >
+          {mapMode === 'photo' ? (
+            <CourtAerialMap
+              courts={courtStatusList.map((cs) => ({
+                courtId: cs.court.courtId, name: cs.court.name, status: cs.status,
+                isBroadcasting: cs.isBroadcasting, isTimeOver: timeOverCourtIds.has(cs.court.courtId),
+              }))}
+              selectedId={selectedCourtId}
+              onSelect={(id) => setSelectedCourtId(selectedCourtId === id ? null : id)}
+            />
+          ) : (<>
           {/* === PC縦列レイアウト (md以上) — ブロックを縦列で左→右に配置 === */}
           <div className="hidden md:flex items-start gap-0 justify-center w-full">
             {courtBlocks.map((block, blockIdx) => (
@@ -777,7 +797,7 @@ function LiveDashboardInner({ view }: { view: 'dashboard' | 'map' }) {
                   </div>
                 </div>
 
-                {/* 本部表示（指定ブロックの後 = 5と9の間） */}
+                {/* 本部表示（8 番で終わるブロックの後 = 8と9の間） */}
                 {blockIdx === hqAfterBlock && (
                   <div className="flex flex-col items-center justify-end mx-2 self-end pb-3">
                     <div className="dld-hq dld-hq--v">
@@ -831,6 +851,7 @@ function LiveDashboardInner({ view }: { view: 'dashboard' | 'map' }) {
               </div>
             ))}
           </div>
+          </>)}
         </SkSection>
       )}
 

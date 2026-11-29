@@ -2,6 +2,8 @@
 //   ・テニスコートの形の縦長のマス。左上にコート番号、試合中は LIVE と種目・回戦・選手・経過時間を出す
 //   ・空きコートは赤い枠で、タップするとそのコートを選ぶ。試合中・使用しないコートは選べない（いま入っているコートは選べる）
 //   ・試合中の内容は、ここでデータベースから読む（呼ぶ側はコートの状態だけ渡せばよい）
+//   ・並びはコートマップと同じ：4 面ずつのまとまり（1〜4・5〜8・本部・9〜12・13〜16。本部は 8 番と 9 番の間）。
+//     狭い幅ではまとまりを縦に積んで横 4 面、広い幅（640px〜）ではまとまりを縦の列にして左から右へ（列の中は上が大きい番号）
 import { useEffect, useMemo, useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { Check, Play, Timer } from 'lucide-react';
@@ -49,11 +51,26 @@ export default function CourtGrid({ courts, selectedId, onPick, excludeMatchId, 
 
   if (courts.length === 0) return <p className="cg-none">コートが登録されていません。</p>;
   const empty = courts.filter((c) => c.status === 'empty').length;
+  // 4 面ずつのまとまり（コートマップと同じ）。16 面の会場は 5〜8 と 9〜12 の間に本部
+  const blocks: CourtGridCourt[][] = [];
+  for (let i = 0; i < courts.length; i += 4) blocks.push(courts.slice(i, i + 4));
+  const numOf = (c?: CourtGridCourt) => (c ? c.name.replace(/[^\d]/g, '') || c.name : '');
+  // 本部は会場と同じく 8 番と 9 番の間（8 番で終わるまとまりの後）。5〜16 の 12 面でも出る
+  const hqAfter = blocks.findIndex((b, i) => i < blocks.length - 1 && numOf(b[b.length - 1]) === '8');
   return (
     <>
       <p className="cg-sum"><b>空き {empty}</b> / {courts.length} 面<span>{allowAll ? 'コートをタップして選ぶ' : '空きコートをタップして選ぶ'}</span></p>
+      <div className="cgm">
+      <div className="cgm__row">
+      {blocks.map((block, bi) => (
+      <div key={bi} className="cgm__part">
+      <div className="cgm-blk">
+        <div className="cgm-blk__label">
+          <span className="cgm-blk__asc">{numOf(block[0])}〜{numOf(block[block.length - 1])}</span>
+          <span className="cgm-blk__desc">{numOf(block[block.length - 1])}〜{numOf(block[0])}</span>
+        </div>
       <div className="cg">
-        {courts.map((c) => {
+        {block.map((c) => {
           const m = live?.byCourt.get(c.courtId);
           const isSel = !!selectedId && c.courtId === selectedId;
           const selectable = allowAll || c.status === 'empty' || isSel;
@@ -61,9 +78,13 @@ export default function CourtGrid({ courts, selectedId, onPick, excludeMatchId, 
           return (
             <button key={c.courtId} type="button" className={`cg-c is-${c.status} ${isSel ? 'is-sel' : ''}`} disabled={!selectable}
               onClick={() => selectable && onPick(c.courtId)} aria-label={`${c.name}番コート（${c.status === 'empty' ? '空き' : c.status === 'playing' ? '試合中' : '使用しない'}）`}>
-              <svg className="cg-c__lines" viewBox="0 0 60 110" preserveAspectRatio="none" aria-hidden="true">
+              <svg className="cg-c__lines cg-c__lines--v" viewBox="0 0 60 110" preserveAspectRatio="none" aria-hidden="true">
                 <rect x="4" y="4" width="52" height="102" rx="1" />
                 <path d="M2 55h56M10 30h40M10 80h40M10 4v102M50 4v102M30 30v50" />
+              </svg>
+              <svg className="cg-c__lines cg-c__lines--h" viewBox="0 0 110 60" preserveAspectRatio="none" aria-hidden="true">
+                <rect x="4" y="4" width="102" height="52" rx="1" />
+                <path d="M55 2v56M30 10v40M80 10v40M4 10h102M4 50h102M30 30h50" />
               </svg>
               <span className="cg-c__top">
                 <span className="cg-c__no">{num}</span>
@@ -84,6 +105,12 @@ export default function CourtGrid({ courts, selectedId, onPick, excludeMatchId, 
             </button>
           );
         })}
+      </div>
+      </div>
+      {bi === hqAfter && <div className="cgm-hq" aria-hidden="true"><i /><span>本部</span></div>}
+      </div>
+      ))}
+      </div>
       </div>
     </>
   );
