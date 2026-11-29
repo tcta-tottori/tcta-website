@@ -8,6 +8,9 @@ const HEAD = 'テニスを、もっと楽しむ場所へ。';
   <section class="cta" aria-labelledby="cta-title">
     <div class="cta__media">
       <img src="assets/img/cta.webp" alt="ポイントを決めて喜び合うダブルスのペア" width="1600" height="1068" loading="lazy" decoding="async">
+      {/* 大会の様子の動画（14秒・音なし。くり返す）。画面に入ったら読み込んで再生する（main.js の initCtaVideo）。
+          軽量モード・動きを減らす設定・JS が無いときは、動画を読まずに上の写真のまま */}
+      <video class="cta__video" muted loop playsinline preload="none" aria-hidden="true" data-src="assets/video/cta.mp4" width="960" height="640"></video>
     </div>
     <div class="cta__body">
       <div class="cta__inner rv">
