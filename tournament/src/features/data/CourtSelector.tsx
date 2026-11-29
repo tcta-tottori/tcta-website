@@ -4,6 +4,7 @@ import { useState } from 'react';
 export const STANDARD_COURTS = Array.from({ length: 16 }, (_, i) => String(i + 1)).join(','); // 1〜16
 export const RANGE5_COURTS = Array.from({ length: 12 }, (_, i) => String(i + 5)).join(',');    // 5〜16
 
+
 /**
  * 使用コート選択（ボタン式）。
  * - 標準: 1〜16番コート

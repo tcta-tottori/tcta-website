@@ -9,6 +9,7 @@ import { useLiveQuery } from 'dexie-react-hooks';
 import { AlertOctagon, AlertTriangle, ArrowLeft, ArrowLeftRight, ArrowRight, Check, Info, Loader2, Pencil, Save, Trash2, X } from 'lucide-react';
 import { db } from '../../db/database';
 import { toHalfwidth } from '../../lib/halfwidth';
+import { defaultCourtNames } from './fromExcel';
 import { siteConfirm } from '../../components/site/siteConfirm';
 import {
   dateParts, fetchTournament, putDict, putTournament,
@@ -96,7 +97,9 @@ export default function ReviewPage() {
     if (!t) return null;
     setBusy('保存しています');
     try {
-      const courtNames = Array.from({ length: Math.max(1, Math.min(64, meta.courts || 16)) }, (_, i) => String(i + 1));
+      // 面数が変わらなければ今のコート名のまま（5〜16 番などを 1〜12 に戻さない）。変わったら既定（12 面なら 5〜16）
+      const cur = t.settings.courtNames ?? [];
+      const courtNames = cur.length === meta.courts ? cur : defaultCourtNames(meta.courts || 16);
       const body = {
         name: meta.name.trim() || t.name, date: meta.date, venue: meta.venue, reserveDate: t.reserveDate, reserveVenue: t.reserveVenue,
         category: t.category, status: 'ready' as const, note: t.note, source: t.source,

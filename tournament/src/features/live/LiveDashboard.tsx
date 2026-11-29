@@ -9,6 +9,7 @@ import MixedLiveCourtView from '../mixed/MixedLiveCourtView';
 import TeamLiveCourtView from '../team/TeamLiveCourtView';
 import type { Match, Court } from '../../db/database';
 import { sortEventsByClass } from '../data/eventOrder';
+import UsedCourtsDialog from '../../components/ui/UsedCourtsDialog';
 import {
   BarChart2, Play, CheckCircle, Clock, Users,
   AlertCircle, Timer, Radio, MapPin,
@@ -407,6 +408,8 @@ export default function LiveDashboard({ view = 'dashboard' }: { view?: 'dashboar
 
 function LiveDashboardInner({ view }: { view: 'dashboard' | 'map' }) {
   const isMap = view === 'map';
+  /** 使用コートの修正（コートマップの見出しの右から） */
+  const [usedCourtsOpen, setUsedCourtsOpen] = useState(false);
   const currentTournamentId = useAppStore(state => state.currentTournamentId);
   const matchDuration = useAppStore(state => state.scheduleConfig.matchDuration);
   const [selectedCourtId, setSelectedCourtId] = useState<string | null>(null);
@@ -739,6 +742,7 @@ function LiveDashboardInner({ view }: { view: 'dashboard' | 'map' }) {
               {courtStats.unavailable > 0 && (
                 <span><i className="is-off" />不可 {courtStats.unavailable}</span>
               )}
+              <button type="button" className="dld-usedcourts" onClick={() => setUsedCourtsOpen(true)}><MapPin className="w-3.5 h-3.5" />使用コートを修正</button>
             </div>
           )}
         >
@@ -901,6 +905,8 @@ function LiveDashboardInner({ view }: { view: 'dashboard' | 'map' }) {
           )}
         </SkSection>
       )}
+
+      {usedCourtsOpen && <UsedCourtsDialog onClose={() => setUsedCourtsOpen(false)} />}
 
       {/* ===== EVENT PROGRESS（ダッシュボードだけ） ===== */}
       {!isMap && eventProgress.length > 0 && (

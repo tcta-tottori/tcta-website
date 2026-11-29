@@ -20,6 +20,7 @@ import type { ScoreInputMatch } from '../score/ScoreInputDialog';
 import { resolveRequiredGames } from '../score/gameRules';
 import { useStandbyMap, matchKey } from '../referee/standbyRanking';
 import CourtPickDialog from '../../components/ui/CourtPickDialog';
+import UsedCourtsDialog from '../../components/ui/UsedCourtsDialog';
 import LeagueCourtDialog from '../../components/ui/LeagueCourtDialog';
 import GameRulesDialog from '../../components/ui/GameRulesDialog';
 import PlayerNameDialog, { type PlayerNameTarget } from '../../components/ui/PlayerNameDialog';
@@ -66,6 +67,8 @@ export default function CourtBracketPage({ enableScoreInput = true, only }: Cour
   const [classListOpen, setClassListOpen] = useState(false);
   /** 右下の編集ボタンで開くメニュー（あたり修正・名前修正など） */
   const [editMenuOpen, setEditMenuOpen] = useState(false);
+  /** 使用コートの修正（修正メニューから） */
+  const [usedCourtsOpen, setUsedCourtsOpen] = useState(false);
 
   // === あたり（対戦の組み合わせ）修正モード ===
   // 取り込んだドロー表と実際の組み合わせが違っていた場合に、
@@ -833,6 +836,13 @@ export default function CourtBracketPage({ enableScoreInput = true, only }: Cour
                             あたりを修正
                           </button>
                         )}
+                        <button
+                          onClick={() => { setEditMenuOpen(false); setUsedCourtsOpen(true); }}
+                          className="dl-menu__item"
+                        >
+                          <MapPin />
+                          使用コートを修正
+                        </button>
                         {!isRoundRobin && drawSize >= 4 && (
                           <button
                             onClick={() => { setEditMenuOpen(false); void toggleThirdPlace(); }}
@@ -1198,6 +1208,9 @@ export default function CourtBracketPage({ enableScoreInput = true, only }: Cour
           onClose={() => setLeagueCourtDialogOpen(false)}
         />
       )}
+
+      {/* 使用コートの修正 */}
+      {usedCourtsOpen && <UsedCourtsDialog onClose={() => setUsedCourtsOpen(false)} />}
 
       {/* コート選択（ドロー上のカードをタップしたとき。自動で決めずに運営が選ぶ） */}
       {courtPickMatch && (

@@ -7,6 +7,15 @@ import type { CatalogTournament, CatalogTournamentFull } from './catalogApi';
 const z2h = (s: string) => s.replace(/[０-９]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0xfee0));
 
 /** 表記をそろえる（全角の英数字・空白を半角に、空白は 1 つに） */
+/**
+ * 面数から既定の使用コート名。12 面で進めるときは基本 5〜16 番コート（ヤマタスポーツパークの運用）。それ以外は 1〜N。
+ * （Node で動く scripts/catalog.mts からも使うので、このファイルに置く）
+ */
+export function defaultCourtNames(count: number): string[] {
+  const n = Math.max(1, Math.min(64, Math.floor(count) || 16));
+  return n === 12 ? Array.from({ length: 12 }, (_, i) => String(i + 5)) : Array.from({ length: n }, (_, i) => String(i + 1));
+}
+
 export const tidy = (s: string) =>
   (s ?? '').replace(/[Ａ-Ｚａ-ｚ０-９]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0xfee0)).replace(/[\s\u3000]+/g, ' ').trim();
 
@@ -114,7 +123,7 @@ export function drawEntry(
       status: 'ready',
       source: `ドロー（${opt.sourceName ?? parsed.fileName}）`,
       note: matched?.note ?? '',
-      settings: { courtNames: Array.from({ length: courts }, (_, i) => String(i + 1)), startTime: parsed.earliestStartTime || '09:00' },
+      settings: { courtNames: defaultCourtNames(courts), startTime: parsed.earliestStartTime || '09:00' },
       draw: {
         earliestStartTime: parsed.earliestStartTime || undefined,
         suggestedCourtCount: parsed.suggestedCourtCount || undefined,
