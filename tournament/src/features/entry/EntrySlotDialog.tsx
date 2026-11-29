@@ -1,7 +1,7 @@
 // 対戦表で選手の枠をタップしたときの確認ダイアログ（エントリー受付）。
 //   ・未受付：「エントリー完了」で受付して閉じる
 //   ・受付済：「受付を取り消す」
-//   ・欠場（DEF）にする／欠場を取り消す（復元）
+//   ・欠場（W.O）にする／欠場を取り消す（復元）
 //   ・選手を変更：氏名・所属（ダブルスは相方も）を直して保存。ドロー・対戦表・時間割の名前も入れ替わる
 import { useState } from 'react';
 import { Ban, Check, Loader2, Pencil, RotateCcw, UserCheck, Undo2 } from 'lucide-react';
@@ -39,7 +39,7 @@ export default function EntrySlotDialog({ open, eventName, position, seed, doubl
     if (!form.name.trim() || (doubles && !form.partnerName.trim())) { setErr(doubles ? '2 人の氏名を入れてください' : '氏名を入れてください'); return; }
     void run(() => onChange(form));
   };
-  const label = state === 'checked' ? '受付済' : state === 'def' ? '欠場（DEF）' : '未受付';
+  const label = state === 'checked' ? '受付済' : state === 'def' ? '欠場（W.O）' : '未受付';
 
   return (
     <SiteDialog
@@ -96,7 +96,7 @@ export default function EntrySlotDialog({ open, eventName, position, seed, doubl
           <div className="esd__more">
             <button className="btn btn--outline esd__mbtn" onClick={() => { setForm(current); setEditing(true); }} disabled={busy}><Pencil className="w-4 h-4" />選手を変更</button>
             {state !== 'def' && (
-              <button className="btn btn--outline esd__mbtn esd__mbtn--def" onClick={() => void run(onWithdraw)} disabled={busy}><Ban className="w-4 h-4" />欠場（DEF）</button>
+              <button className="btn btn--outline esd__mbtn esd__mbtn--def" onClick={() => void run(onWithdraw)} disabled={busy}><Ban className="w-4 h-4" />欠場（W.O）</button>
             )}
           </div>
         </div>

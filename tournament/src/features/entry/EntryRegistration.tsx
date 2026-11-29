@@ -5,7 +5,7 @@ import { useLiveQuery } from 'dexie-react-hooks';
 import { db, type Draw, type Entry } from '../../db/database';
 import { useAppStore } from '../../stores/appStore';
 import HeatRulePatternInput, { applyHeatToRules } from '../data/HeatRulePatternInput';
-import { UserCheck, UserPlus, Search, Eye, List, AlertCircle, ChevronDown, GitBranch, ZoomIn, RotateCcw, Lock, Ban, Unlock, X, Check, Clock, Shuffle, ArrowDownToLine, ArrowUpToLine } from 'lucide-react';
+import { UserCheck, UserPlus, Search, Eye, List, AlertCircle, ChevronDown, ZoomIn, RotateCcw, Lock, Ban, Unlock, X, Check, Clock, Shuffle, ArrowDownToLine, ArrowUpToLine } from 'lucide-react';
 import ProcessingModal, { type ProcessingStep } from '../../components/ui/ProcessingModal';
 import ConfirmDialog from '../../components/ui/ConfirmDialog';
 import { regenerateAutoSchedule, recalculateGlobalMatchOrder as recalcGlobalMatchOrder } from '../schedule/reflowAfterConfirm';
@@ -84,8 +84,9 @@ function NormalEntryRegistration() {
   const [stickyEventName, setStickyEventName] = useState('');
   /** 選手の並べ方：一覧（細い罫の行）かドロー図か。スマホは一覧、PC はドロー図から。
    *  「対戦表」はサイトのドロー表の形で種目ごとに並べる（選手をタップで受付）。選手以外の所をタップすると、そのクラスだけ全画面（sheetEventId。ズーム・移動） */
-  const [viewMode, setViewMode] = useState<'list' | 'draw' | 'sheet'>(
-    typeof window !== 'undefined' && window.innerWidth < 1024 ? 'list' : 'draw'
+  // ドロー図の表示はやめた（対戦表で同じ形を見る）。あたり修正のときだけ、修正の結果を確かめる図を出す
+  const [viewMode, setViewMode] = useState<'list' | 'sheet'>(
+    typeof window !== 'undefined' && window.innerWidth < 1024 ? 'list' : 'sheet'
   );
 
   // === あたり（対戦の組み合わせ）修正 ===
@@ -698,13 +699,13 @@ function NormalEntryRegistration() {
           <div className="ent-slot__acts">
             {isWithdrawn ? (
               <>
-                <span className="ent-slot__def">DEF</span>
+                <span className="ent-slot__def">W.O</span>
                 <button onClick={(e) => { e.stopPropagation(); handleRestore(slot); }} className="ent-ico" title="復元する"><RotateCcw className="w-3.5 h-3.5" /></button>
               </>
             ) : (
               <>
                 <button onClick={(e) => { e.stopPropagation(); handleCheckIn(slot); }} className={`ent-ico ${isConfirmed ? 'is-on' : ''}`} title={isConfirmed ? '受付済み → 未確認に戻す' : 'クリックで受付'}><UserPlus className="w-3.5 h-3.5" /></button>
-                <button onClick={(e) => { e.stopPropagation(); handleMarkBye(slot); }} className="ent-ico" title="DEFにする"><Ban className="w-3.5 h-3.5" /></button>
+                <button onClick={(e) => { e.stopPropagation(); handleMarkBye(slot); }} className="ent-ico" title="欠場（W.O）にする"><Ban className="w-3.5 h-3.5" /></button>
               </>
             )}
           </div>
@@ -727,7 +728,7 @@ function NormalEntryRegistration() {
           </span>
           <span className="ent-row__meta">
             <span className={`ent-st ${isWithdrawn ? 'ent-st--def' : isConfirmed ? 'ent-st--on' : ''}`}>
-              {isWithdrawn ? 'DEF' : isConfirmed ? '受付済' : '未受付'}
+              {isWithdrawn ? 'W.O' : isConfirmed ? '受付済' : '未受付'}
             </span>
             {slot.affiliation && <span className="ent-row__aff">{slot.affiliation}</span>}
           </span>
@@ -746,7 +747,7 @@ function NormalEntryRegistration() {
                 {isConfirmed ? <Check className="w-4 h-4" /> : <UserPlus className="w-4 h-4" />}
                 {isConfirmed ? '受付済' : '受付'}
               </button>
-              <button onClick={(e) => { e.stopPropagation(); handleMarkBye(slot); }} className="ent-ico ent-ico--lg" title="DEFにする" aria-label="DEFにする">
+              <button onClick={(e) => { e.stopPropagation(); handleMarkBye(slot); }} className="ent-ico ent-ico--lg" title="欠場（W.O）にする" aria-label="欠場（W.O）にする">
                 <Ban className="w-4 h-4" />
               </button>
             </>
@@ -821,7 +822,7 @@ function NormalEntryRegistration() {
         <div className="ent-ss__head">
           <div className="ent-ss__ttl">
             <span className="ent-ss__en">{ev.name}</span>
-            <span className="ent-ss__tally"><b>{stats.checkedIn}</b>/{stats.total} 受付{stats.absent > 0 && <em> ・ DEF {stats.absent}</em>} ・ 未受付 {stats.remaining}</span>
+            <span className="ent-ss__tally"><b>{stats.checkedIn}</b>/{stats.total} 受付{stats.absent > 0 && <em> ・ W.O {stats.absent}</em>} ・ 未受付 {stats.remaining}</span>
           </div>
           <button type="button" className="ent-ss__x" onClick={() => setSheetEventId(null)} aria-label="対戦表を閉じる"><X className="w-5 h-5" /></button>
         </div>
@@ -1273,7 +1274,7 @@ function NormalEntryRegistration() {
       <div className="ent-stats">
         <span>ドロー <b>{draw.drawSize}</b></span>
         <span>エントリー <b>{slots.filter(s => s.entry && !s.isBye).length}</b></span>
-        <span className="ent-stats__def">DEF <b>{slots.filter(s => s.entry?.status === 'withdrawn').length}</b></span>
+        <span className="ent-stats__def">W.O <b>{slots.filter(s => s.entry?.status === 'withdrawn').length}</b></span>
         {earliestMatchTime && (
           <span className="ent-stats__time"><Clock className="w-3.5 h-3.5" />開始 <b>{earliestMatchTime}</b>〜</span>
         )}
@@ -1683,7 +1684,7 @@ function NormalEntryRegistration() {
           </button>
           <div className="ent-ev__count" aria-label="受付済み / エントリー">
             <span className="ent-ev__num"><b>{stats.checkedIn}</b><small>/ {stats.total}</small></span>
-            {stats.absent > 0 && <span className="sk-chip sk-chip--red">{stats.absent} DEF</span>}
+            {stats.absent > 0 && <span className="sk-chip sk-chip--red">{stats.absent} W.O</span>}
           </div>
           <div className="ent-ev__actions">
             {!isConfirmedEvent && (
@@ -1871,9 +1872,6 @@ function NormalEntryRegistration() {
                     <button onClick={() => setViewMode('list')} className={`hub-filter__btn ${viewMode === 'list' ? 'is-on' : ''}`}>
                       <List className="w-3.5 h-3.5" />一覧
                     </button>
-                    <button onClick={() => setViewMode('draw')} className={`hub-filter__btn ${viewMode === 'draw' ? 'is-on' : ''}`}>
-                      <GitBranch className="w-3.5 h-3.5" />ドロー図
-                    </button>
                     <button onClick={() => setViewMode('sheet')} className={`hub-filter__btn ${viewMode === 'sheet' ? 'is-on' : ''}`} title="サイトのドロー表と同じ形で種目ごとに並べる。選手をタップで受付、それ以外の所をタップでそのクラスを全画面">
                       <ZoomIn className="w-3.5 h-3.5" />対戦表
                     </button>
@@ -1910,7 +1908,7 @@ function NormalEntryRegistration() {
                     <dl className="ent-tally">
                       <div><dt>合計</dt><dd>{overallStats.total}</dd></div>
                       <div className="is-on"><dt>受付済</dt><dd>{overallStats.checkedIn}</dd></div>
-                      <div className="is-def"><dt>DEF</dt><dd>{overallStats.absent}</dd></div>
+                      <div className="is-def"><dt>W.O</dt><dd>{overallStats.absent}</dd></div>
                       <div><dt>未受付</dt><dd>{overallStats.remaining}</dd></div>
                     </dl>
                     <div className="ent-ctl__btns">

@@ -59,14 +59,14 @@ export default function EntrySheet({ eventName, drawSize, isLeague, doubles, slo
     const narrow = typeof window !== 'undefined' && window.innerWidth < 640;
     const cols = narrow ? 1 : list.length;
     const lines = Math.ceil(list.length / cols);
-    const cellW = 260, labelW = narrow ? 96 : 120, headH = 34;
+    // クラス名は種目の見出し（全画面は上の帯）に出ているので、表の中には出さない
+    const cellW = 260, labelW = narrow ? 96 : 120, headH = 0;
     const width = PAD * 2 + labelW + cellW * cols + 4;
     const height = PAD * 2 + headH + rowH * lines + 18 + 40;
     const order = generateLeagueMatchOrder(list.length).map(([a, b]) => `${CIRCLED[a] ?? a + 1}-${CIRCLED[b] ?? b + 1}`).join('  ');
     return (
       <>{frame(width, height, `${eventName}の対戦表`, (<>
         <div className="esh" style={{ width, height, padding: PAD }}>
-          <p className="esh__title" style={{ height: headH }}>{eventName}</p>
           <div className={`esh-league ${narrow ? 'is-narrow' : ''}`} style={{ gridTemplateColumns: `${labelW}px repeat(${cols}, ${cellW}px)`, gridTemplateRows: `repeat(${lines}, ${rowH}px)` }}>
             <div className="esh-league__label" style={{ gridRow: `1 / span ${lines}` }}>
               <b>リーグ</b>
@@ -84,7 +84,7 @@ export default function EntrySheet({ eventName, drawSize, isLeague, doubles, slo
   const split = size >= 8;
   const perSide = split ? size / 2 : size;
   const rounds = Math.round(Math.log2(perSide)); // 片側の回戦数
-  const headH = 34;
+  const headH = 0; // クラス名は表の外（種目の見出し）に出す
   const sideW = NAME_W + ROUND_W * rounds;
   const width = PAD * 2 + (split ? sideW * 2 + CENTER_W : sideW + 30);
   const height = PAD * 2 + headH + perSide * rowH;
@@ -121,7 +121,6 @@ export default function EntrySheet({ eventName, drawSize, isLeague, doubles, slo
   return (
     <>{frame(width, height, `${eventName}の対戦表`, (<>
       <div className="esh" style={{ width, height }}>
-        <p className="esh__title" style={{ position: 'absolute', left: PAD, top: PAD, height: headH }}>{eventName}<small>{size} ドロー</small></p>
         <svg className="esh__lines" width={width} height={height} aria-hidden="true">
           {left.out}
           {right?.out}
@@ -154,14 +153,14 @@ function SlotBox({ s, no, h, onTap }: { s: SheetSlot; no: string; h: number; onT
   }
   return (
     <button type="button" className={`esh-slot is-${s.state}`} style={{ height: h }} onClick={() => onTap(s.position)}
-      aria-label={`${no}番 ${s.name}${s.partner ? `・${s.partner}` : ''}（${s.state === 'checked' ? '受付済' : s.state === 'def' ? '欠場' : '未受付'}）`}>
+      aria-label={`${no}番 ${s.name}${s.partner ? `・${s.partner}` : ''}（${s.state === 'checked' ? '受付済' : s.state === 'def' ? '欠場（W.O）' : '未受付'}）`}>
       <span className="esh-slot__no">{no}</span>
       {s.seed > 0 && <span className="esh-slot__seed">{s.seed}</span>}
       <span className="esh-slot__body">
         <span className="esh-slot__name">{s.name}{s.partner && <><br />{s.partner}</>}</span>
         {s.affiliation && <span className="esh-slot__aff">{s.affiliation}</span>}
       </span>
-      <span className="esh-slot__mark" aria-hidden="true">{s.state === 'checked' ? <Check className="w-4 h-4" /> : s.state === 'def' ? 'DEF' : ''}</span>
+      <span className="esh-slot__mark" aria-hidden="true">{s.state === 'checked' ? <Check className="w-4 h-4" /> : s.state === 'def' ? 'W.O' : ''}</span>
     </button>
   );
 }

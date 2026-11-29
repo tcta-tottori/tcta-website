@@ -32,7 +32,8 @@ export default function ZoomPan({ width, height, children, label, fill = false }
   const lastTap = useRef<{ t: number; x: number; y: number } | null>(null);
 
   // 全体が収まる倍率
-  const fitScale = vp.w && vp.h ? Math.min(vp.w / width, vp.h / height, 1.2) : 1;
+  // 全体が収まる倍率。PC の広い画面では等倍より大きくして表示エリアいっぱいに使う（上限 2.5 倍）
+  const fitScale = vp.w && vp.h ? Math.min(vp.w / width, vp.h / height, 2.5) : 1;
 
   const clamp = useCallback((v: View): View => {
     const s = Math.min(MAX_SCALE, Math.max(Math.min(MIN_SCALE, fitScale), v.s));
@@ -200,7 +201,8 @@ export function FitStatic({ width, height, children, label, onExpand }: {
     ro.observe(el);
     return () => ro.disconnect();
   }, []);
-  const s = w ? Math.min(1, w / width) : 1;
+  // 幅に合わせる。PC の広い画面では等倍より大きくして横幅いっぱいに使う（上限 1.6 倍。縦に長くなりすぎないように）
+  const s = w ? Math.min(1.6, w / width) : 1;
   return (
     <div className="zp zp--static">
       {onExpand && (
