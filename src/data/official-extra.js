@@ -237,11 +237,13 @@ export const EXTRA_MATERIALS = {
       ],
       pdfs: [],
     },
-    // 優勝ペアの写真（表彰状を持って）
+    // 優勝ペアの写真（表彰状を持って。明るさとシネマ風の色に整えたもの）
     photo: {
       images: [
-        { src: 'assets/img/events/r8-no18/photo-01.webp', label: '男子45歳以上ダブルス 優勝 井崎・渡辺 ペア', w: 1050, h: 1400, after: 'result-02' },
-        { src: 'assets/img/events/r8-no18/photo-02.webp', label: '一般女子ダブルス 優勝 楠瀬・赤井 ペア', w: 1050, h: 1400, after: 'result-04' },
+        { src: 'assets/img/events/r8-no18/photo-03.webp', label: '一般男子ダブルス 優勝 岸本・安田 ペア', w: 1400, h: 933, after: 'result-01' },
+        { src: 'assets/img/events/r8-no18/photo-01-v2.webp', label: '男子45歳以上ダブルス 優勝 井崎・渡辺 ペア', w: 1050, h: 1400, after: 'result-02' },
+        { src: 'assets/img/events/r8-no18/photo-02-v2.webp', label: '一般女子ダブルス 優勝 楠瀬・赤井 ペア', w: 1050, h: 1400, after: 'result-04' },
+        { src: 'assets/img/events/r8-no18/photo-04.webp', label: '女子45歳以上ダブルス 優勝 谷口・小見山 ペア', w: 1400, h: 933, after: 'result-05' },
       ],
       pdfs: [],
     },
@@ -395,6 +397,7 @@ export const NO_LIVE = [
 ];
 
 export const STATE_FORCE = {
+  'r8-no18': '終了', // 鳥取県テニス選手権ダブルス：11/29 の速報を終えて結果を掲載
   'r8-kaicho-autumn': '終了', // 第62回会長杯（秋季）：11/15 の速報を終えて結果を掲載
 };
 
