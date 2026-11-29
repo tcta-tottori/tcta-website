@@ -41,7 +41,7 @@ export const EXTRA_MATERIALS = {
   },
   // 第53回尾坂杯（令和7年度）：男子B級シングルス優勝 細川 善貴さんの写真を、ご本人の依頼で差し替えた写真（旧サイトの差し替え後の写真。2026.11.23）
   'r7-osaka': {
-    photo: { images: [{ src: 'assets/img/events/r7-osaka/photo-06-v2.webp', label: '男子B級シングルス 優勝 細川 善貴', w: 1050, h: 1400 }], pdfs: [] },
+    photo: { images: [{ src: 'assets/img/events/r7-osaka/photo-06-v2-w.webp', label: '男子B級シングルス 優勝 細川 善貴', w: 1108, h: 739 }], pdfs: [] },
   },
   // 2026 プリンスオープン チーム対抗戦（11/22）：ドローの訂正版（2026.11.18）。注意事項⑨⑩の訂正と、選手名簿への追加・変更
   //   （B はっぴ～♪ばうわ 橋本 恵子・C カペリス 前田 良枝・E 湖山池TC 中浜 拓真・F プラセール レト 奥山 恵介）。
@@ -123,11 +123,11 @@ export const EXTRA_MATERIALS = {
     // 優勝者の写真（表彰状を持って）
     photo: {
       images: [
-        { src: 'assets/img/events/r8-shicho/photo-01.webp', label: '男子A級シングルス 優勝 小川 拓', w: 1050, h: 1400, after: 'result-04-v5' },
-        { src: 'assets/img/events/r8-shicho/photo-02.webp', label: '男子B級シングルス 優勝 戸杉 和博', w: 1050, h: 1400, after: 'result-12-v5' },
-        { src: 'assets/img/events/r8-shicho/photo-03.webp', label: '男子C級シングルス 優勝 入江 愛斗', w: 1050, h: 1400, after: 'result-17-v5' },
-        { src: 'assets/img/events/r8-shicho/photo-04.webp', label: '女子B級シングルス 優勝 谷口 恵子', w: 1050, h: 1400, after: 'result-20-v5' },
-        { src: 'assets/img/events/r8-shicho/photo-05.webp', label: '女子C級シングルス 優勝 岩本 郁江', w: 1050, h: 1400, after: 'result-23-v5' },
+        { src: 'assets/img/events/r8-shicho/photo-01-w.webp', label: '男子A級シングルス 優勝 小川 拓', w: 1108, h: 739, after: 'result-04-v5' },
+        { src: 'assets/img/events/r8-shicho/photo-02-w.webp', label: '男子B級シングルス 優勝 戸杉 和博', w: 1108, h: 739, after: 'result-12-v5' },
+        { src: 'assets/img/events/r8-shicho/photo-03-w.webp', label: '男子C級シングルス 優勝 入江 愛斗', w: 1108, h: 739, after: 'result-17-v5' },
+        { src: 'assets/img/events/r8-shicho/photo-04-w.webp', label: '女子B級シングルス 優勝 谷口 恵子', w: 1108, h: 739, after: 'result-20-v5' },
+        { src: 'assets/img/events/r8-shicho/photo-05-w.webp', label: '女子C級シングルス 優勝 岩本 郁江', w: 1108, h: 739, after: 'result-23-v5' },
       ],
       pdfs: [],
     },
@@ -242,9 +242,9 @@ export const EXTRA_MATERIALS = {
     photo: {
       images: [
         { src: 'assets/img/events/r8-no18/photo-03.webp', label: '一般男子ダブルス 優勝 岸本・安田 ペア', w: 1400, h: 933, after: 'result-01' },
-        { src: 'assets/img/events/r8-no18/photo-01-v2.webp', label: '男子45歳以上ダブルス 優勝 井崎・渡辺 ペア', w: 1050, h: 1400, after: 'result-02' },
+        { src: 'assets/img/events/r8-no18/photo-01-v3.webp', label: '男子45歳以上ダブルス 優勝 井崎・渡辺 ペア', w: 1400, h: 934, after: 'result-02' },
         { src: 'assets/img/events/r8-no18/photo-05.webp', label: '男子65歳以上ダブルス 優勝 勝井・岡田 ペア', w: 1400, h: 933, after: 'result-03' },
-        { src: 'assets/img/events/r8-no18/photo-02-v2.webp', label: '一般女子ダブルス 優勝 楠瀬・赤井 ペア', w: 1050, h: 1400, after: 'result-04' },
+        { src: 'assets/img/events/r8-no18/photo-02-v3.webp', label: '一般女子ダブルス 優勝 楠瀬・赤井 ペア', w: 1400, h: 934, after: 'result-04' },
         { src: 'assets/img/events/r8-no18/photo-04.webp', label: '女子45歳以上ダブルス 優勝 谷口・小見山 ペア', w: 1400, h: 933, after: 'result-05' },
       ],
       pdfs: [],
