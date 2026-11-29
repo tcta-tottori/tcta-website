@@ -243,6 +243,7 @@ export const EXTRA_MATERIALS = {
       images: [
         { src: 'assets/img/events/r8-no18/photo-03.webp', label: '一般男子ダブルス 優勝 岸本・安田 ペア', w: 1400, h: 933, after: 'result-01' },
         { src: 'assets/img/events/r8-no18/photo-01-v2.webp', label: '男子45歳以上ダブルス 優勝 井崎・渡辺 ペア', w: 1050, h: 1400, after: 'result-02' },
+        { src: 'assets/img/events/r8-no18/photo-05.webp', label: '男子65歳以上ダブルス 優勝 勝井・岡田 ペア', w: 1400, h: 933, after: 'result-03' },
         { src: 'assets/img/events/r8-no18/photo-02-v2.webp', label: '一般女子ダブルス 優勝 楠瀬・赤井 ペア', w: 1050, h: 1400, after: 'result-04' },
         { src: 'assets/img/events/r8-no18/photo-04.webp', label: '女子45歳以上ダブルス 優勝 谷口・小見山 ペア', w: 1400, h: 933, after: 'result-05' },
       ],
