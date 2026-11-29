@@ -503,8 +503,9 @@ export default function CourtBracketPage({ enableScoreInput = true, only }: Cour
   /**
    * コート選択ダイアログ用のコート一覧（番号順・同名コートは1つにまとめる）。
    * 空き＝選択可、試合中／使用しないコートはグレーで選択できない。
-   * リーグにコートを割り当てている種目では、そのコートだけを候補にする。
-   * 逆に他のリーグが専有しているコートは、この種目からは選べない。
+   * リーグにコートを割り当てている種目では、割り当てコートが空いていればそのコートだけを候補にする。
+   * 割り当てコートが全部ふさがっているとき・割り当てが無いときは全コートから選べる
+   * （ほかのリーグに割り当てたコートも、空いていれば選べる。割り当ては目安で、入れられないと進行が止まるため）。
    */
   const courtPickList = useMemo(() => {
     const idToName = new Map(courts.map(c => [c.courtId, c.name]));
@@ -513,29 +514,19 @@ export default function CourtBracketPage({ enableScoreInput = true, only }: Cour
       const n = m.courtId ? idToName.get(m.courtId) : undefined;
       if (n) usedNames.add(n);
     }
-    // 他のリーグが専有しているコート名
-    const reservedNames = new Set<string>();
-    for (const [eventId, ids] of leagueCourtMap) {
-      if (eventId === selectedEventId) continue;
-      for (const id of ids) {
-        const n = idToName.get(id);
-        if (n) reservedNames.add(n);
-      }
-    }
-    const ownIds = leagueCourtMap.get(selectedEventId) || [];
-    const target = ownIds.length > 0
-      ? courts.filter(c => ownIds.includes(c.courtId))
-      : courts;
+    const ownAll = leagueCourtMap.get(selectedEventId) || [];
+    const ownFree = ownAll.some(id => {
+      const c = courts.find(x => x.courtId === id);
+      return !!c && c.isAvailable !== false && !usedNames.has(c.name);
+    });
+    const target = ownFree ? courts.filter(c => ownAll.includes(c.courtId)) : courts;
     const sorted = [...target].sort((a, b) => (parseInt(a.name, 10) || 0) - (parseInt(b.name, 10) || 0));
     const seen = new Set<string>();
     const list: { courtId: string; name: string; status: 'empty' | 'playing' | 'unavailable' }[] = [];
     for (const c of sorted) {
       if (seen.has(c.name)) continue;
       seen.add(c.name);
-      // 自分のリーグのコートは、ほかのリーグと共用していても選べる（午前と午後で同じコートを使う大会がある）
-      const status = c.isAvailable === false || (ownIds.length === 0 && reservedNames.has(c.name))
-        ? 'unavailable'
-        : usedNames.has(c.name) ? 'playing' : 'empty';
+      const status = c.isAvailable === false ? 'unavailable' : usedNames.has(c.name) ? 'playing' : 'empty';
       list.push({ courtId: c.courtId, name: c.name, status });
     }
     return list;
@@ -1115,24 +1106,21 @@ export default function CourtBracketPage({ enableScoreInput = true, only }: Cour
                         <span className={`dl-tag ${isPlaying ? 'dl-tag--live' : isFinished ? 'dl-tag--done' : ''}`}>
                           {isPlaying ? '試合中' : isFinished ? '終了' : '待機'}
                         </span>
-                        {/* 待機中の対戦は、割り当てコートが空いていればここから入れられる */}
-                        {enableScoreInput && !isPlaying && !isFinished && assignedLeagueCourts.length > 0 && (
+                        {/* 待機中の対戦はここからコートに入れる。割り当てコートが 1 面だけ空いていればそこへ、
+                            それ以外（未割り当て・2 面空き・全部ふさがり）はコートを選ぶ */}
+                        {enableScoreInput && !isPlaying && !isFinished && !!m.player1Name && !!m.player2Name && (
                           <span
                             role="button"
-                            aria-disabled={freeAssignedCourts.length === 0}
                             onClick={e => {
                               e.stopPropagation();
-                              if (freeAssignedCourts.length === 0) return;
                               enterLeagueMatch(m);
                             }}
                             className="dl-rr-enter"
                           >
                             <Play />
-                            {freeAssignedCourts.length === 0
-                              ? 'コート使用中'
-                              : freeAssignedCourts.length === 1
-                                ? `${freeAssignedCourts[0].name}番コートに入れる`
-                                : 'コートに入れる'}
+                            {freeAssignedCourts.length === 1
+                              ? `${freeAssignedCourts[0].name}番コートに入れる`
+                              : 'コートに入れる'}
                           </span>
                         )}
                       </div>

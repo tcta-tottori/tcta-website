@@ -915,33 +915,27 @@ export default function MatchManager({ readOnly = false }: { readOnly?: boolean 
 
   // コート選択ダイアログ用のコート一覧（番号順・同名コートは1つにまとめる）。
   // 空き＝選択可、試合中／使用しないコートはグレーで選択できない。
-  // リーグにコートを割り当てている種目は、その割り当てコートだけを候補にする。
-  // 他のリーグが専有しているコートは、その種目以外からは選べない。
+  // リーグにコートを割り当てている種目は、割り当てコートが空いていればそのコートだけを候補にする。
+  // 割り当てコートが全部ふさがっているとき・割り当てが無いときは全コートから選べる
+  // （ほかのリーグに割り当てたコートも、空いていれば選べる。割り当ては目安で、入れられないと進行が止まるため）。
   const buildCourtPickList = useCallback((eventId: string) => {
-    const ownIds = leagueCourtMap.get(eventId) || [];
-    const reservedNames = new Set<string>();
-    for (const [evId, ids] of leagueCourtMap) {
-      if (evId === eventId) continue;
-      for (const id of ids) {
-        const n = courtIdToName.get(id);
-        if (n) reservedNames.add(n);
-      }
-    }
-    const target = ownIds.length > 0 ? courts.filter(c => ownIds.includes(c.courtId)) : courts;
+    const ownAll = leagueCourtMap.get(eventId) || [];
+    const ownFree = ownAll.some(id => {
+      const c = courts.find(x => x.courtId === id);
+      return !!c && c.isAvailable !== false && !playingCourtNames.has(c.name);
+    });
+    const target = ownFree ? courts.filter(c => ownAll.includes(c.courtId)) : courts;
     const sorted = [...target].sort((a, b) => (parseInt(a.name, 10) || 0) - (parseInt(b.name, 10) || 0));
     const seen = new Set<string>();
     const list: { courtId: string; name: string; status: 'empty' | 'playing' | 'unavailable' }[] = [];
     for (const c of sorted) {
       if (seen.has(c.name)) continue;
       seen.add(c.name);
-      // 自分のリーグのコートは、ほかのリーグと共用していても選べる（午前と午後で同じコートを使う大会がある）
-      const status = c.isAvailable === false || (ownIds.length === 0 && reservedNames.has(c.name))
-        ? 'unavailable'
-        : playingCourtNames.has(c.name) ? 'playing' : 'empty';
+      const status = c.isAvailable === false ? 'unavailable' : playingCourtNames.has(c.name) ? 'playing' : 'empty';
       list.push({ courtId: c.courtId, name: c.name, status });
     }
     return list;
-  }, [courts, playingCourtNames, leagueCourtMap, courtIdToName]);
+  }, [courts, playingCourtNames, leagueCourtMap]);
 
   // 待機試合を指定コートに入れる（試合開始）
   // matchId は種目内でしか一意でないため、種目をまたぐ検索では matchKey（eventId::matchId）で照合する。

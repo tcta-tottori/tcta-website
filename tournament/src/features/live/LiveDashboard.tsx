@@ -68,7 +68,7 @@ function BroadcastBadge({ compact = false }: { compact?: boolean }) {
   return (
     <span
       className={`flex items-center gap-0.5 bg-[#D8232A] text-white font-bold leading-none shrink-0 ${
-        compact ? 'text-[7px] px-1 py-0.5' : 'text-[7px] sm:text-[8px] px-1 sm:px-1.5 py-0.5'
+        compact ? 'text-[9px] px-1 py-0.5' : 'text-[7px] sm:text-[8px] px-1 sm:px-1.5 py-0.5'
       }`}
       title="ライブスコアを配信中"
     >
@@ -193,6 +193,9 @@ function HorizontalCourtLines({ status }: { status: string }) {
   );
 }
 
+/** ダブルスの「A / B」を 1 人ずつに分ける（狭いマスでは 2 行にして名前を切らさない） */
+const splitPair = (n: string) => n.split(/\s*[/／]\s*/).filter(Boolean);
+
 /** PC用横向きコートカード */
 function TennisCourtBlockH({
   cs, isSelected, onSelect, eventName, roundLabel, isTimeOver,
@@ -218,30 +221,30 @@ function TennisCourtBlockH({
         ${style.bg} ${style.border} ${style.glow}
         ${isSelected ? 'is-selected' : ''}
       `}
-      style={{ aspectRatio: '1.6 / 1', width: '100%' }}
+      style={{ aspectRatio: '1.75 / 1', width: '100%' }}
     >
       <HorizontalCourtLines status={cs.status} />
       <div className="relative z-10 flex items-center h-full px-2 py-1 gap-2">
         {/* 左: コート番号 + バッジ */}
-        <div className="flex flex-col items-center shrink-0 min-w-[36px] gap-0.5">
+        <div className="flex flex-col items-center shrink-0 min-w-[48px] gap-1">
           {cs.status === 'playing' && (
             isTimeOver ? (
-              <span className="flex items-center gap-0.5 bg-red-500 text-white text-[7px] font-bold px-1 py-0.5 leading-none shrink-0 animate-pulse">
+              <span className="flex items-center gap-0.5 bg-red-500 text-white text-[9px] font-bold px-1 py-0.5 leading-none shrink-0 animate-pulse">
                 <AlertCircle className="w-2 h-2" /> 超過
               </span>
             ) : (
-              <span className="flex items-center gap-0.5 bg-primary-500 text-white text-[7px] font-bold px-1 py-0.5 leading-none shrink-0">
+              <span className="flex items-center gap-0.5 bg-primary-500 text-white text-[9px] font-bold px-1 py-0.5 leading-none shrink-0">
                 <Play className="w-2 h-2 fill-white" /> LIVE
               </span>
             )
           )}
           {/* ライブスコア配信中 */}
           {cs.isBroadcasting && <BroadcastBadge compact />}
-          <div className={`text-xl font-black ${style.text} leading-none`}>{courtNum}</div>
+          <div className={`text-[28px] font-black ${style.text} leading-none`}>{courtNum}</div>
           {elapsed && (
             <div className="flex items-center gap-0.5 mt-0.5">
-              <Timer className={`w-2.5 h-2.5 ${isTimeOver ? 'text-red-600' : 'text-gray-700'}`} />
-              <span className={`text-[9px] font-mono font-bold tabular-nums ${isTimeOver ? 'text-red-700' : 'text-gray-800'}`}>{elapsed}</span>
+              <Timer className={`w-3.5 h-3.5 ${isTimeOver ? 'text-red-600' : 'text-gray-700'}`} />
+              <span className={`text-[14px] font-mono font-bold tabular-nums ${isTimeOver ? 'text-red-700' : 'text-gray-800'}`}>{elapsed}</span>
             </div>
           )}
         </div>
@@ -250,28 +253,28 @@ function TennisCourtBlockH({
           <div className="flex-1 min-w-0 border-l border-primary-200/60 pl-2 space-y-0">
             {eventName && (
               <span className="inline-flex items-center gap-0.5 max-w-full mb-0.5 bg-primary-600 text-white rounded px-1 py-0.5 leading-none">
-                <span className="text-[8px] font-bold truncate">{eventName}</span>
-                {roundLabel && <span className="text-[8px] font-black bg-white/25 rounded-sm px-0.5 shrink-0">{roundLabel}</span>}
+                <span className="text-[10px] font-bold truncate">{eventName}</span>
+                {roundLabel && <span className="text-[10px] font-black bg-white/25 rounded-sm px-0.5 shrink-0">{roundLabel}</span>}
               </span>
             )}
-            <p className="text-[10px] font-bold text-gray-900 truncate leading-tight">{cs.currentMatch.player1Name}</p>
-            <p className="text-[7px] font-medium text-primary-500 leading-none">vs</p>
-            <p className="text-[10px] font-bold text-gray-900 truncate leading-tight">{cs.currentMatch.player2Name}</p>
+            <p className="text-[13px] font-bold text-gray-900 truncate leading-snug">{cs.currentMatch.player1Name}</p>
+            <p className="text-[9px] font-bold text-primary-500 leading-none">vs</p>
+            <p className="text-[13px] font-bold text-gray-900 truncate leading-snug">{cs.currentMatch.player2Name}</p>
           </div>
         ) : cs.nextMatch ? (
           <div className="flex-1 min-w-0 border-l border-gray-100/60 pl-2 space-y-0">
-            <p className="text-[9px] font-semibold text-gray-500/80 truncate leading-none mb-0.5">次の試合</p>
-            <p className="text-[10px] font-bold text-gray-700 truncate leading-tight">{cs.nextMatch.player1Name}</p>
-            <p className="text-[7px] font-medium text-gray-400 leading-none">vs</p>
-            <p className="text-[10px] font-bold text-gray-700 truncate leading-tight">{cs.nextMatch.player2Name}</p>
+            <p className="text-[11px] font-semibold text-gray-500 truncate leading-none mb-1">次の試合</p>
+            <p className="text-[13px] font-bold text-gray-700 truncate leading-snug">{cs.nextMatch.player1Name}</p>
+            <p className="text-[9px] font-bold text-gray-400 leading-none">vs</p>
+            <p className="text-[13px] font-bold text-gray-700 truncate leading-snug">{cs.nextMatch.player2Name}</p>
           </div>
         ) : cs.status === 'unavailable' ? (
           <div className="flex-1 flex items-center justify-center">
-            <p className="text-[10px] text-gray-400 font-medium">使用不可</p>
+            <p className="text-[13px] text-gray-400 font-medium">使用不可</p>
           </div>
         ) : (
           <div className="flex-1 flex items-center justify-center">
-            <p className="text-[10px] text-gray-400 font-medium">空き</p>
+            <p className="text-[13px] text-gray-400 font-medium">空き</p>
           </div>
         )}
       </div>
@@ -315,10 +318,11 @@ function TennisCourtBlock({
         ${style.bg} ${style.border} ${style.glow}
         ${isSelected ? 'is-selected' : ''}
       `}
-      style={{ aspectRatio: '1 / 1.7', width: '100%' }}
+      // 名前・経過時間を大きく出すので、高さは中身に合わせて伸ばす（最低でもコートの縦長の形）
+      style={{ minHeight: 'calc((min(100vw, 512px) - 72px) / 4 * 1.7)', width: '100%' }}
     >
       <VerticalCourtLines status={cs.status} />
-      <div className="relative z-10 flex flex-col items-center justify-between h-full py-1.5 px-1">
+      <div className="relative z-10 flex flex-col items-center justify-between h-full min-h-[inherit] py-1.5 px-1">
         {/* Top: LIVE badge + court number */}
         <div className="w-full flex items-start justify-between">
           <div className={`text-base sm:text-lg md:text-xl font-black ${style.text} leading-none pl-0.5`}>
@@ -343,23 +347,23 @@ function TennisCourtBlock({
 
         {/* Middle: event name + players */}
         {cs.currentMatch ? (
-          <div className="w-full flex-1 flex flex-col items-center justify-center min-h-0 gap-0.5">
+          <div className="w-full flex-1 flex flex-col items-center justify-center gap-0.5 py-1">
             {eventName && (
               <span className="inline-flex items-center gap-0.5 max-w-full bg-primary-600 text-white rounded px-1 py-0.5 leading-none">
                 <span className="text-[8px] sm:text-[9px] font-bold truncate">{eventName}</span>
                 {roundLabel && <span className="text-[8px] sm:text-[9px] font-black bg-white/25 rounded-sm px-0.5 shrink-0">{roundLabel}</span>}
               </span>
             )}
-            <p className="text-[10px] sm:text-xs font-bold text-gray-900 truncate w-full text-center leading-tight">{cs.currentMatch.player1Name}</p>
+            <p className="text-[11.5px] sm:text-[13px] font-bold text-gray-900 w-full text-center leading-tight">{splitPair(cs.currentMatch.player1Name).map((n, i) => <span key={i} className="block truncate">{n}</span>)}</p>
             <p className="text-[8px] sm:text-[9px] font-medium text-primary-500 leading-none">vs</p>
-            <p className="text-[10px] sm:text-xs font-bold text-gray-900 truncate w-full text-center leading-tight">{cs.currentMatch.player2Name}</p>
+            <p className="text-[11.5px] sm:text-[13px] font-bold text-gray-900 w-full text-center leading-tight">{splitPair(cs.currentMatch.player2Name).map((n, i) => <span key={i} className="block truncate">{n}</span>)}</p>
           </div>
         ) : cs.nextMatch ? (
-          <div className="w-full flex-1 flex flex-col items-center justify-center min-h-0 gap-0.5">
+          <div className="w-full flex-1 flex flex-col items-center justify-center gap-0.5 py-1">
             <p className="text-[9px] sm:text-[10px] font-semibold text-gray-500/80 truncate w-full text-center leading-none">次の試合</p>
-            <p className="text-[10px] sm:text-xs font-bold text-gray-700 truncate w-full text-center leading-tight">{cs.nextMatch.player1Name}</p>
+            <p className="text-[11.5px] sm:text-[13px] font-bold text-gray-700 w-full text-center leading-tight">{splitPair(cs.nextMatch.player1Name).map((n, i) => <span key={i} className="block truncate">{n}</span>)}</p>
             <p className="text-[8px] sm:text-[9px] font-medium text-gray-400 leading-none">vs</p>
-            <p className="text-[10px] sm:text-xs font-bold text-gray-700 truncate w-full text-center leading-tight">{cs.nextMatch.player2Name}</p>
+            <p className="text-[11.5px] sm:text-[13px] font-bold text-gray-700 w-full text-center leading-tight">{splitPair(cs.nextMatch.player2Name).map((n, i) => <span key={i} className="block truncate">{n}</span>)}</p>
           </div>
         ) : cs.status === 'unavailable' ? (
           <div className="flex-1 flex items-center justify-center">
@@ -375,7 +379,7 @@ function TennisCourtBlock({
         {elapsed ? (
           <div className="w-full flex items-center justify-center gap-1">
             <Timer className={`w-2.5 h-2.5 sm:w-3 sm:h-3 ${isTimeOver ? 'text-red-600' : 'text-gray-700'}`} />
-            <span className={`text-[10px] sm:text-xs font-mono font-bold tabular-nums ${isTimeOver ? 'text-red-700' : 'text-gray-800'}`}>{elapsed}</span>
+            <span className={`text-[13px] sm:text-sm font-mono font-bold tabular-nums ${isTimeOver ? 'text-red-700' : 'text-gray-800'}`}>{elapsed}</span>
           </div>
         ) : (
           <div className="h-3 sm:h-4" />
@@ -486,8 +490,10 @@ function LiveDashboardInner({ view }: { view: 'dashboard' | 'map' }) {
   // 試合のラウンドバッジ（例: "1R" / "SF" / "F"）
   const roundLabelOf = useCallback((match: Match | null): string | undefined => {
     if (!match) return undefined;
+    // リーグ戦には回戦（SF など）が無いので出さない
+    if (draws.find(d => d.eventId === match.eventId)?.drawType === 'roundRobin') return undefined;
     return shortRoundName(match.round, eventTotalRounds.get(match.eventId) || 1);
-  }, [eventTotalRounds]);
+  }, [eventTotalRounds, draws]);
 
   // -- Stats --
   const stats = useMemo(() => {
@@ -776,7 +782,7 @@ function LiveDashboardInner({ view }: { view: 'dashboard' | 'map' }) {
                     {block[block.length - 1]?.court.name.replace(/[^\d]/g, '') || (blockIdx * 4 + block.length)}〜{block[0]?.court.name.replace(/[^\d]/g, '') || (blockIdx * 4 + 1)}
                   </div>
                   {/* 対戦情報の有無でカード幅が変わらないよう、全ブロックを同じ幅に揃える */}
-                  <div className="flex flex-col gap-2 w-[224px]">
+                  <div className="flex flex-col gap-2 w-[min(260px,calc((100vw-240px)/4))]">
                     {[...block].reverse().map(cs => {
                       const match = cs.currentMatch || cs.nextMatch;
                       const evtName = match ? eventNameMap.get(match.eventId) : undefined;

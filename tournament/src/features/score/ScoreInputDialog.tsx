@@ -664,9 +664,24 @@ export default function ScoreInputDialog({
     } finally { setIsProcessing(false); }
   };
 
+  // コート欄でコートを選ぶ。まだ始まっていない試合（2 人とも決まっているもの）はそのままコートに入れて「試合中」にする
+  // （リーグ戦もトーナメントも同じ）。試合中の試合のコートを外したら待機に戻す。終わった試合はコートの記録だけ直す
   const handleAssignCourt = async (courtId: string) => {
     if (!match) return;
-    await db.matches.update(match.dbId, { courtId: courtId || null, updatedAt: Date.now() });
+    const done = match.status === 'finished' || match.status === 'walkover';
+    const ready = !!match.player1Name && !!match.player2Name;
+    if (courtId && !done && ready) {
+      const occupied = await findOccupyingMatch(courtId, match.dbId);
+      if (occupied) {
+        alert(occupiedMessage(courts.find(c => c.courtId === courtId)?.name ?? '', occupied));
+        return;
+      }
+      await db.matches.update(match.dbId, { courtId, status: 'playing', updatedAt: Date.now() });
+    } else if (!courtId && match.status === 'playing') {
+      await db.matches.update(match.dbId, { courtId: null, status: 'waiting', updatedAt: Date.now() });
+    } else {
+      await db.matches.update(match.dbId, { courtId: courtId || null, updatedAt: Date.now() });
+    }
     onMatchUpdate();
   };
 
@@ -833,7 +848,7 @@ export default function ScoreInputDialog({
           <span className="sec-head__mark sdlg__mark" aria-hidden="true" />
           <div className="sdlg__heading">
             <p className="sdlg__eyebrow">COURT</p>
-            <h3 className="sdlg__title">{isFinished ? 'コートを直す' : 'コートを選ぶ'}</h3>
+            <h3 className="sdlg__title">{isFinished ? 'コートを直す' : match.status === 'playing' ? 'コートを変える' : 'コートに入れる'}</h3>
           </div>
           <button onClick={() => setCourtGridOpen(false)} className="sdlg__close" aria-label="閉じる"><X className="w-5 h-5" /></button>
         </div>
@@ -849,7 +864,7 @@ export default function ScoreInputDialog({
             onPick={(id) => { void handleAssignCourt(id); setCourtGridOpen(false); }}
           />
           {match.courtId && (
-            <button type="button" className="btn btn--outline psd-btn psd-btn--block" onClick={() => { void handleAssignCourt(''); setCourtGridOpen(false); }}>コートを外す（未割当にする）</button>
+            <button type="button" className="btn btn--outline psd-btn psd-btn--block" onClick={() => { void handleAssignCourt(''); setCourtGridOpen(false); }}>{match.status === 'playing' ? 'コートから出す（待機に戻す）' : 'コートを外す（未割当にする）'}</button>
           )}
         </div>
       </div>
@@ -974,7 +989,7 @@ export default function ScoreInputDialog({
               <span className="text-xs text-gray-500 w-12 sm:w-14 shrink-0">{isFinished ? 'コート修正' : 'コート'}</span>
               {/* コートはダッシュボードと同じコートのマス目から選ぶ（タップで開く） */}
               <button type="button" className="input op-sid__select op-sid__courtbtn" onClick={() => setCourtGridOpen(true)}>
-                <span>{match.courtId ? `${courts.find(c => c.courtId === match.courtId)?.name ?? ''}番コート` : '未割当（タップして選ぶ）'}</span>
+                <span>{match.courtId ? `${courts.find(c => c.courtId === match.courtId)?.name ?? ''}番コート` : isFinished ? '未割当（タップして選ぶ）' : '未割当（タップしてコートに入れる）'}</span>
                 <ChevronDown className="w-4 h-4" />
               </button>
             </div>
