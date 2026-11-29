@@ -12,7 +12,6 @@ import EventResult from '../components/EventResult.astro';
 import EventMeta from '../components/EventMeta.astro';
 import RevisionNotice from '../components/RevisionNotice.astro';
 import LiveResultBox from '../components/LiveResultBox.astro';
-import { EXTRA_EVENT_NOTICES } from '../data/official-extra.js';
 import HostBanner from '../components/HostBanner.astro';
 import { siteData } from '../lib/cms.js';
 import { clubEventLayout } from '../data/club-event.js';
@@ -152,17 +151,6 @@ const description = `${e.label}に${e.place}で行われる${e.name}（${e.event
 
   <section class="section">
     <div class="container">
-
-      {/* 大会からのお知らせ（落とし物など。official-extra.js の EXTRA_EVENT_NOTICES） */}
-      {(EXTRA_EVENT_NOTICES[e.slug] ?? []).map((n) => (
-        <aside class="rev-notice result-notice draw-notice event-notice rv" id={n.id} aria-label={n.head}>
-          <p class="rev-notice__head">{n.head}</p>
-          <div class="event-notice__body">
-            {n.image && <a class="event-notice__img gallery__item" href={n.image.src}><img src={n.image.src} alt={n.image.alt} width={n.image.w} height={n.image.h} loading="eager" decoding="async"></a>}
-            <div>{n.lines.map((l) => <p class="result-notice__text">{l}</p>)}</div>
-          </div>
-        </aside>
-      ))}
 
       {/* 訂正のお知らせ（要項・ドローなどを直したとき。全部の種類） */}
       <RevisionNotice revisions={e.revisions} />
