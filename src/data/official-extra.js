@@ -200,6 +200,14 @@ export const EXTRA_MATERIALS = {
   'r8-tottori-univ-winter': {
     outline: { images: [img('r8-tottori-univ-winter', 'outline-01.webp', '要項・申込用紙')], pdfs: [] },
     entry: { images: [], pdfs: [{ src: 'assets/pdf/events/r8-tottori-univ-winter/R8鳥大オープンテニス大会_要項.pdf', label: '要項・申込用紙', kb: 222 }] },
+    // ドロー（2026.12.2。鳥取大学硬式庭球部から届いたもの。男子シングルス 48名・女子シングルス 5名）
+    draw: {
+      images: [
+        { src: 'assets/img/events/r8-tottori-univ-winter/draw-01.webp', label: '男子シングルス', w: 1279, h: 2087 },
+        { src: 'assets/img/events/r8-tottori-univ-winter/draw-02.webp', label: '女子シングルス', w: 1317, h: 485 },
+      ],
+      pdfs: [{ src: 'assets/pdf/events/r8-tottori-univ-winter/R8鳥大オープンシングルスドロー.pdf', label: 'R8鳥大オープン シングルス ドロー', kb: 328 }],
+    },
   },
   // 鳥取県テニス選手権 シングルス：ドロー（2026.10.30。選手の所属を訂正した版）
   'r8-kensen-singles': {
@@ -379,7 +387,7 @@ export const EXTRA_TOURNAMENTS = [
     event: '男女シングルス', date: '2026-12-06', label: '12月6日（日）',
     place: '鳥取大学テニスコート',
     spare_date: '', spare_venue: '', spare_note: '',
-    due: '11/27', state: '受付中', reg: '登録不要',
+    due: '11/27', state: '受付終了', reg: '登録不要',
     host: '鳥取大学硬式庭球部',
     note: '鳥取大学硬式庭球部が主催する大会です（男子シングルス・女子シングルス。1セットマッチ・セルフジャッジ、決勝のみ8ゲームズプロセット）。参加費は1人1,500円で、当日の受付で集めます。申込用紙は鳥取大学硬式庭球部の部室か、テニスショップ フラシーノへ届けてください（11/27 まで）。雨で中止のときは30分前までに連絡があります。協会は要項・ドロー・結果の掲載に協力しています。',
     link_label: '', link_url: '',
@@ -450,10 +458,11 @@ export const STATE_OVERRIDE = {
 export const EXTRA_CARDS = [
   'r8-no19', // 第54回尾坂杯（受付中。前期 12/11・後期 2/5 締切）
   'r8-no18', // 鳥取県テニス選手権 ダブルス（受付中。11/13 締切）
-  'r8-tottori-univ-winter', // 鳥大オープンテニス大会（12/6。受付中。11/27 締切）
+  'r8-tottori-univ-winter', // 鳥大オープンテニス大会（12/6。11/27 締切。12/2 ドロー掲載）
 ];
 
 export const EXTRA_NEWS = [
+  { slug: 'official-20261202-tottori-univ-draw', date: '2026-12-02', createdAt: '2026-12-02T10:00:00+09:00', category: '大会', title: '鳥大オープンテニス大会（12/6）のドローを掲載しました', href: 'draw-r8-tottori-univ-winter.html' },
   { slug: 'official-20261129-kensen-d-lost', date: '2026-11-29', createdAt: '2026-11-29T15:40:00+09:00', category: '大会', important: true, title: '落とし物のお知らせ（11/29 鳥取県テニス選手権ダブルス・黒いジャケット）', href: 'notice-lost-20261129.html' },
   { slug: 'official-20261127-osaka-outline', date: '2026-11-27', createdAt: '2026-11-27T12:00:00+09:00', category: '大会', title: '第54回尾坂杯鳥取室内テニス大会の要項を掲載しました（前期ダブルス 12/11・後期シングルス 2/5 締切）', href: 'event-r8-no19.html' },
   { slug: 'official-20261125-shicho-result', date: '2026-11-25', createdAt: '2026-11-25T09:15:00+09:00', category: '大会', title: '第41回鳥取市長杯テニス大会（11/23）の結果を掲載しました', href: 'event-r8-shicho.html#result' },
