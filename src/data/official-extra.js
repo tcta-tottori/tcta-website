@@ -272,6 +272,8 @@ export const EXTRA_RESULT_NOTES = {
 export const EXTRA_RESULT_VIDEOS = {
   // 2026 プリンスオープン（11/22）：当日の様子の動画（協会の YouTube チャンネル。2026.11.25 7:00 公開）
   'r8-prince-open': { id: 'ziZ1lDW5_iI', title: '2026 プリンスオープン チーム対抗戦 大会の様子' },
+  // 鳥取県テニス選手権 ダブルス（11/29）：当日の様子の動画（協会の YouTube チャンネル）
+  'r8-no18': { id: '1Y5cTt0i57A', title: '鳥取県テニス選手権 ダブルス 大会の様子' },
 };
 
 // ドローのページの上に出すお知らせ（draw-<slug>.html。id はページ内の位置 #id に使う。お知らせのリンク先に #id を付ける）
@@ -462,6 +464,7 @@ export const EXTRA_CARDS = [
 ];
 
 export const EXTRA_NEWS = [
+  { slug: 'official-20261202-kensen-d-youtube', date: '2026-12-02', createdAt: '2026-12-02T19:22:00+09:00', category: '大会', title: '鳥取県テニス選手権 ダブルス（11/29）の動画を YouTube で公開しました', href: 'event-r8-no18.html#result' },
   { slug: 'official-20261202-tottori-univ-draw', date: '2026-12-02', createdAt: '2026-12-02T10:00:00+09:00', category: '大会', title: '鳥大オープンテニス大会（12/6）のドローを掲載しました', href: 'draw-r8-tottori-univ-winter.html' },
   { slug: 'official-20261129-kensen-d-lost', date: '2026-11-29', createdAt: '2026-11-29T15:40:00+09:00', category: '大会', title: '落とし物のお知らせ（11/29 鳥取県テニス選手権ダブルス・黒いジャケット）', href: 'notice-lost-20261129.html' },
   { slug: 'official-20261127-osaka-outline', date: '2026-11-27', createdAt: '2026-11-27T12:00:00+09:00', category: '大会', title: '第54回尾坂杯鳥取室内テニス大会の要項を掲載しました（前期ダブルス 12/11・後期シングルス 2/5 締切）', href: 'event-r8-no19.html' },
