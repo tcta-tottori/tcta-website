@@ -200,13 +200,14 @@ export const EXTRA_MATERIALS = {
   'r8-tottori-univ-winter': {
     outline: { images: [img('r8-tottori-univ-winter', 'outline-01.webp', '要項・申込用紙')], pdfs: [] },
     entry: { images: [], pdfs: [{ src: 'assets/pdf/events/r8-tottori-univ-winter/R8鳥大オープンテニス大会_要項.pdf', label: '要項・申込用紙', kb: 222 }] },
-    // ドロー（2026.12.2。鳥取大学硬式庭球部から届いたもの。男子シングルス 48名・女子シングルス 5名）
+    // ドロー（2026.12.2。鳥取大学硬式庭球部から届いたもの。男子シングルス・女子シングルス 5名）。
+    //   12.3 男子シングルスをリドロー（改訂版。46名・シード7。主催者の不手際によるもの）
     draw: {
       images: [
-        { src: 'assets/img/events/r8-tottori-univ-winter/draw-01.webp', label: '男子シングルス', w: 1279, h: 2087 },
+        { src: 'assets/img/events/r8-tottori-univ-winter/draw-01-v2.webp', label: '男子シングルス（改訂版）', w: 1279, h: 2067 },
         { src: 'assets/img/events/r8-tottori-univ-winter/draw-02.webp', label: '女子シングルス', w: 1317, h: 485 },
       ],
-      pdfs: [{ src: 'assets/pdf/events/r8-tottori-univ-winter/R8鳥大オープンシングルスドロー.pdf', label: 'R8鳥大オープン シングルス ドロー', kb: 328 }],
+      pdfs: [{ src: 'assets/pdf/events/r8-tottori-univ-winter/R8鳥大オープンシングルスドロー（改訂版）.pdf', label: 'R8鳥大オープン シングルス ドロー（男子改訂版）', kb: 308 }],
     },
   },
   // 鳥取県テニス選手権 シングルス：ドロー（2026.10.30。選手の所属を訂正した版）
@@ -414,6 +415,7 @@ export const EXTRA_REVISIONS = {
     { date: '2026-11-03', section: 'ドロー', text: '男子C級ダブルスの決勝リーグの組み合わせを差し替え、試合方式を「6ゲームマッチ・ノーアド（6-6タイブレーク）」に訂正しました（注意事項の記載のとおりです）。' },
   ],
   'r8-tottori-univ-winter': [
+    { date: '2026-12-03', section: 'ドロー', text: '男子シングルスのドローを改訂版に差し替えました（主催の鳥取大学硬式庭球部によるリドロー）。' },
     { date: '2026-11-02', section: '要項', text: '種目を「男子ダブルス・女子ダブルス」から「男子シングルス・女子シングルス」に訂正しました。要項・申込用紙は訂正版に差し替えています。' },
   ],
   'r8-kensen-singles': [
@@ -464,6 +466,7 @@ export const EXTRA_CARDS = [
 ];
 
 export const EXTRA_NEWS = [
+  { slug: 'official-20261203-tottori-univ-redraw', date: '2026-12-03', createdAt: '2026-12-03T09:00:00+09:00', category: '大会', title: '鳥大オープンテニス大会（12/6）の男子シングルスのドローを改訂版に差し替えました（リドロー）', href: 'draw-r8-tottori-univ-winter.html' },
   { slug: 'official-20261202-kensen-d-youtube', date: '2026-12-02', createdAt: '2026-12-02T19:22:00+09:00', category: '大会', title: '鳥取県テニス選手権 ダブルス（11/29）の動画を YouTube で公開しました', href: 'event-r8-no18.html#result' },
   { slug: 'official-20261202-tottori-univ-draw', date: '2026-12-02', createdAt: '2026-12-02T10:00:00+09:00', category: '大会', title: '鳥大オープンテニス大会（12/6）のドローを掲載しました', href: 'draw-r8-tottori-univ-winter.html' },
   { slug: 'official-20261129-kensen-d-lost', date: '2026-11-29', createdAt: '2026-11-29T15:40:00+09:00', category: '大会', title: '落とし物のお知らせ（11/29 鳥取県テニス選手権ダブルス・黒いジャケット）', href: 'notice-lost-20261129.html' },
