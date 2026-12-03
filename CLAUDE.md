@@ -4,3 +4,6 @@
   協会サイトの大会にドロー（画像・PDF・Excel）を載せたとき、または載せるよう頼まれたときは、
   頼まれなくても続けて `tournament-data` スキル（`.claude/skills/tournament-data/SKILL.md` の「サイトにドローを載せたら…」）の
   1〜5 を一通り進める（運営システムのデータベースに入れる → 照らし合わせる → ふりがなを足す → 残ったものを伝える）。
+- **インスタの投稿画像は投稿の種類ごとの型で作る。**
+  受付開始・締切だけが日付の赤帯。ドロー・改訂・結果・中止や延期・お知らせ・動画は色と形を変えた別の型にする。
+  `insta-post` スキル（`.claude/skills/insta-post/SKILL.md`）と `tools/insta/README.md` に従い、`tools/insta/render.cjs` で作る。
