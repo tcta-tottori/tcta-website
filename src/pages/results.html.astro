@@ -89,30 +89,34 @@ const eras = ['令和', '平成'].map((era) => ({ era, years: years.filter((y) =
     <div class="container">
       <h2 class="visually-hidden" id="results-title">年度別の大会結果</h2>
 
-      <!-- 年度の選択。令和・平成の2段に分け、年の数字だけを 1 行に並べる（収まらない分は横スクロール。端を透かして「scroll →」を出す：.hscroll） -->
-      <div class="year-picker rv" role="tablist" aria-label="年度の切り替え">
-        {eras.map((g) => (
-          <div class="year-picker__era">
-            <span class="year-picker__label">{g.era}</span>
-            <div class="hscroll" data-hscroll>
-              <div class="year-picker__years hscroll__track">
+      <!-- 年度の選択。令和・平成を通して 1 列に並べる（新しい年度が左。収まらない分は横スクロール：.hscroll）。
+           1 つのタブに和暦（R8・H16）と西暦（2026）を重ねる。元号の変わり目には縦書きの元号の仕切り（.year-era）を挟む -->
+      <div class="year-picker rv">
+        <div class="hscroll" data-hscroll>
+          <div class="year-picker__years hscroll__track" role="tablist" aria-label="年度の切り替え">
+          {eras.map((g) => (
+            <>
+              <span class="year-era" role="presentation" aria-hidden="true"><span class="year-era__jp">{g.era}</span><span class="year-era__en">{g.era === '令和' ? 'REIWA' : 'HEISEI'}</span></span>
               {g.years.map((y) => (
                 <button
-                  class:list={['year-tab', y === years[0] && 'is-active']}
+                  class:list={['year-tab', `year-tab--${g.era === '令和' ? 'r' : 'h'}`, y === years[0] && 'is-active']}
                   type="button"
                   role="tab"
                   id={`tab-${y.nendo}`}
                   aria-controls={`panel-${y.nendo}`}
                   aria-selected={y === years[0] ? 'true' : 'false'}
-                  aria-label={`${y.label}の大会結果`}
+                  aria-label={`${y.label}（${y.nendo}年度）の大会結果`}
                   tabindex={y === years[0] ? 0 : -1}
-                >{y.n === 1 ? '元' : y.n}<span class="year-tab__unit">年度</span></button>
+                >
+                  <span class="year-tab__wa" aria-hidden="true"><span class="year-tab__era">{g.era === '令和' ? 'R' : 'H'}</span>{y.n === 1 ? '元' : y.n}</span>
+                  <span class="year-tab__ad" aria-hidden="true">{y.nendo}</span>
+                </button>
               ))}
-              </div>
-              <span class="hscroll__hint" aria-hidden="true"><span class="hscroll__arrow"></span>SCROLL</span>
-            </div>
+            </>
+          ))}
           </div>
-        ))}
+          <span class="hscroll__hint" aria-hidden="true"><span class="hscroll__arrow"></span>SCROLL</span>
+        </div>
       </div>
 
       {years.map((y, i) => (
