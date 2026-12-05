@@ -15,12 +15,33 @@ const img = (slug, file, label) => ({ src: `assets/img/events/${slug}/${file}`, 
 
 // 管理画面（移行前の素材を含む）に残っているが、サイトに出さない画像・PDF（大会の slug → src の一覧）。events.js が素材を集めたあとに外す
 export const EXTRA_HIDE_MATERIALS = {
+  // r8-dunlop：結果画像を今の結果画像の形で描き直した（-v2）。古い結果画像を外す
+  'r8-dunlop': ['assets/img/events/r8-dunlop/result-01.webp', 'assets/img/events/r8-dunlop/result-02.webp', 'assets/img/events/r8-dunlop/result-03.webp', 'assets/img/events/r8-dunlop/result-04.webp', 'assets/img/events/r8-dunlop/result-05.webp', 'assets/img/events/r8-dunlop/result-06.webp', 'assets/img/events/r8-dunlop/result-07.webp', 'assets/img/events/r8-dunlop/result-08.webp', 'assets/img/events/r8-dunlop/result-09.webp', 'assets/img/events/r8-dunlop/result-10.webp', 'assets/img/events/r8-dunlop/result-11.webp'],
   // 第53回尾坂杯（令和7年度）：当日の写真のうち 1 枚（男子B級シングルス優勝の写真）を外す（2026.11.22 依頼）
   //   あわせて男子A級ダブルス準優勝の写真（photo-12）も外す（2026.11.22 依頼）
   'r7-osaka': ['assets/img/events/r7-osaka/photo-06.webp', 'assets/img/events/r7-osaka/photo-12.webp'],
 };
 
 export const EXTRA_MATERIALS = {
+  // 結果を今の結果画像の形（DrawResultExporter）で描き直したもの（2026.12.5。古い結果画像は EXTRA_HIDE_MATERIALS で外す）
+  'r8-dunlop': {
+    result: {
+      images: [
+        { src: 'assets/img/events/r8-dunlop/result-01-v2.webp', label: '男子ダブルスA級', w: 2412, h: 1508 },
+        { src: 'assets/img/events/r8-dunlop/result-02-v2.webp', label: '男子ダブルスB級', w: 2760, h: 1808 },
+        { src: 'assets/img/events/r8-dunlop/result-03-v2.webp', label: '男子ダブルスC級', w: 2020, h: 876 },
+        { src: 'assets/img/events/r8-dunlop/result-04-v2.webp', label: '男子ダブルス45歳以上', w: 2078, h: 1202 },
+        { src: 'assets/img/events/r8-dunlop/result-05-v2.webp', label: '男子ダブルス55歳以上', w: 1760, h: 880 },
+        { src: 'assets/img/events/r8-dunlop/result-06-v2.webp', label: '男子ダブルス65歳以上', w: 2084, h: 1314 },
+        { src: 'assets/img/events/r8-dunlop/result-07-v2.webp', label: '女子ダブルスA級', w: 2170, h: 1218 },
+        { src: 'assets/img/events/r8-dunlop/result-08-v2.webp', label: '女子ダブルスB級', w: 1760, h: 880 },
+        { src: 'assets/img/events/r8-dunlop/result-09-v2.webp', label: '女子ダブルス45歳以上', w: 1760, h: 880 },
+        { src: 'assets/img/events/r8-dunlop/result-10-v2.webp', label: '女子ダブルス55歳以上', w: 1760, h: 776 },
+        { src: 'assets/img/events/r8-dunlop/result-11-v2.webp', label: '女子ダブルス65歳以上', w: 1796, h: 780 },
+      ],
+      pdfs: [],
+    },
+  },
   // 第54回尾坂杯鳥取室内テニス大会（令和8年度。前期 12/27・1/3・1/9 ダブルス、後期 2/20・2/23 シングルス）：要項と申込用紙（2026.11.27 掲載）。
   //   締切 前期 12/11（ドロー会議 12/12）、後期 2/5（ドロー会議 2/6）
   'r8-no19': {
