@@ -51,3 +51,23 @@ node tools/insta/render.cjs <spec.json> <出力フォルダ>
 ```
 
 `image`・`photo` のパスは spec.json からの相対、リポジトリからの相対、絶対パスのどれでもよい。
+
+## 大会当日の天気予報（ストーリーズ）
+
+天気の投稿は上の型とは別の `tools/insta/weather.cjs` で作る。写真を全面に敷き、時間ごとの天気・気温・雨量・風（向き・速さ）を並べる。
+
+```bash
+node tools/insta/weather.cjs <spec.json> <出力フォルダ>   # → story-weather.jpg
+```
+
+- 時間ごとの予報は spec の `lat` `lon` から yr.no（ノルウェー気象局）を取りに行く（`hours` を書けば取りに行かない）。
+- 天気の一言（`summary`）と午前・午後の降水確率（`pops`）は気象庁の府県予報（`https://www.jma.go.jp/bosai/forecast/data/forecast/310000.json` の東部）から書く。
+- `notes`（受付・試合開始の時刻など）、`source`（出典。気象庁の発表時刻も書く）。
+
+```json
+{ "title": "鳥大オープン", "date": { "y": 2026, "m": 12, "d": 6, "w": "日" }, "venue": "鳥取大学テニスコート",
+  "photo": "photo.jpg", "lat": 35.514, "lon": 134.172, "from": 8, "to": 17,
+  "summary": "雨 時々 くもり<br>所により雷・風やや強く", "pops": [["午前", "60%"], ["午後", "80%"]],
+  "notes": ["受付 9:00〜／試合開始 10:00", "雨具・着替え・タオルをお持ちください"],
+  "source": "天気・降水確率：気象庁 12/6 5時発表（鳥取県東部）<br>時間ごとの予報：yr.no（ノルウェー気象局）" }
+```
