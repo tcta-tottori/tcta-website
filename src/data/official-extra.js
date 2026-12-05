@@ -212,6 +212,18 @@ export const EXTRA_MATERIALS = {
   },
   // 鳥取県テニス選手権 シングルス：ドロー（2026.10.30。選手の所属を訂正した版）
   'r8-kensen-singles': {
+    // 結果：運営システムのドローに結果を入れて、今の結果画像の形（DrawResultExporter）で描き直したもの（2026.12.5）。管理画面の結果画像の代わりに出す
+    result: {
+      replace: true,
+      images: [
+        { src: 'assets/img/events/r8-kensen-singles/result-01.webp', label: '一般男子シングルス', w: 2756, h: 2366 },
+        { src: 'assets/img/events/r8-kensen-singles/result-02.webp', label: '男子45歳以上シングルス', w: 2252, h: 1134 },
+        { src: 'assets/img/events/r8-kensen-singles/result-03.webp', label: '男子65歳以上シングルス', w: 2292, h: 1268 },
+        { src: 'assets/img/events/r8-kensen-singles/result-04.webp', label: '一般女子シングルス', w: 1760, h: 776 },
+        { src: 'assets/img/events/r8-kensen-singles/result-05.webp', label: '女子45歳以上シングルス', w: 1760, h: 776 },
+      ],
+      pdfs: [],
+    },
     draw: {
       images: [
         img('r8-kensen-singles', 'draw-01.webp', 'プログラム'),
