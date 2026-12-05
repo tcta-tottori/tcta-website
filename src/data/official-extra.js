@@ -15,6 +15,8 @@ const img = (slug, file, label) => ({ src: `assets/img/events/${slug}/${file}`, 
 
 // 管理画面（移行前の素材を含む）に残っているが、サイトに出さない画像・PDF（大会の slug → src の一覧）。events.js が素材を集めたあとに外す
 export const EXTRA_HIDE_MATERIALS = {
+  // r8-club-taiko-2：結果画像を今の結果画像の形で描き直した（-v2）。古い結果画像を外す
+  'r8-club-taiko-2': ['assets/img/events/r8-club-taiko-2/result-01.webp', 'assets/img/events/r8-club-taiko-2/result-02.webp', 'assets/img/events/r8-club-taiko-2/result-03.webp', 'assets/img/events/r8-club-taiko-2/result-04.webp', 'assets/img/events/r8-club-taiko-2/result-05.webp', 'assets/img/events/r8-club-taiko-2/result-06.webp', 'assets/img/events/r8-club-taiko-2/result-07.webp', 'assets/img/events/r8-club-taiko-2/result-08.webp', 'assets/img/events/r8-club-taiko-2/result-09.webp', 'assets/img/events/r8-club-taiko-2/result-10.webp', 'assets/img/events/r8-club-taiko-2/result-11.webp'],
   // r8-club-taiko-1：結果画像を今の結果画像の形で描き直した（-v2）。古い結果画像を外す
   'r8-club-taiko-1': ['assets/img/events/r8-club-taiko-1/result-01.webp', 'assets/img/events/r8-club-taiko-1/result-02.webp', 'assets/img/events/r8-club-taiko-1/result-03.webp', 'assets/img/events/r8-club-taiko-1/result-04.webp', 'assets/img/events/r8-club-taiko-1/result-05.webp', 'assets/img/events/r8-club-taiko-1/result-06.webp', 'assets/img/events/r8-club-taiko-1/result-07.webp', 'assets/img/events/r8-club-taiko-1/result-08.webp'],
   // r8-enetopia：結果画像を今の結果画像の形で描き直した（-v2）。古い結果画像を外す
@@ -27,6 +29,24 @@ export const EXTRA_HIDE_MATERIALS = {
 };
 
 export const EXTRA_MATERIALS = {
+  // 結果を今の結果画像の形（DrawResultExporter）で描き直したもの（2026.12.5。古い結果画像は EXTRA_HIDE_MATERIALS で外す）
+  'r8-club-taiko-2': {
+    result: {
+      images: [
+        { src: 'assets/img/events/r8-club-taiko-2/result-01-v2.webp', label: '女子1部リーグ', w: 2907, h: 1488 },
+        { src: 'assets/img/events/r8-club-taiko-2/result-02-v2.webp', label: '女子2部リーグ', w: 2907, h: 1488 },
+        { src: 'assets/img/events/r8-club-taiko-2/result-03-v2.webp', label: '女子3部リーグ', w: 2907, h: 1488 },
+        { src: 'assets/img/events/r8-club-taiko-2/result-04-v2.webp', label: '女子4部リーグ', w: 2907, h: 1488 },
+        { src: 'assets/img/events/r8-club-taiko-2/result-05-v2.webp', label: '女子予選会 Bリーグ', w: 2412, h: 1238 },
+        { src: 'assets/img/events/r8-club-taiko-2/result-06-v2.webp', label: '女子予選会 1位・2位決定戦', w: 2100, h: 995 },
+        { src: 'assets/img/events/r8-club-taiko-2/result-07-v2.webp', label: '女子予選会 3位・4位決定戦', w: 2100, h: 995 },
+        { src: 'assets/img/events/r8-club-taiko-2/result-08-v2.webp', label: '女子予選会 5位・6位決定戦', w: 2100, h: 995 },
+        { src: 'assets/img/events/r8-club-taiko-2/result-09-v2.webp', label: '男子予選会リーグ', w: 4977, h: 4191 },
+        { src: 'assets/img/events/r8-club-taiko-2/result-10-v2.webp', label: '男子予選会 順位表', w: 1800, h: 1616 },
+      ],
+      pdfs: [],
+    },
+  },
   // 結果を今の結果画像の形（DrawResultExporter）で描き直したもの（2026.12.5。古い結果画像は EXTRA_HIDE_MATERIALS で外す）
   'r8-club-taiko-1': {
     result: {
