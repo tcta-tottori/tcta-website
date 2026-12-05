@@ -15,6 +15,8 @@ const img = (slug, file, label) => ({ src: `assets/img/events/${slug}/${file}`, 
 
 // 管理画面（移行前の素材を含む）に残っているが、サイトに出さない画像・PDF（大会の slug → src の一覧）。events.js が素材を集めたあとに外す
 export const EXTRA_HIDE_MATERIALS = {
+  // r8-club-taiko-1：結果画像を今の結果画像の形で描き直した（-v2）。古い結果画像を外す
+  'r8-club-taiko-1': ['assets/img/events/r8-club-taiko-1/result-01.webp', 'assets/img/events/r8-club-taiko-1/result-02.webp', 'assets/img/events/r8-club-taiko-1/result-03.webp', 'assets/img/events/r8-club-taiko-1/result-04.webp', 'assets/img/events/r8-club-taiko-1/result-05.webp', 'assets/img/events/r8-club-taiko-1/result-06.webp', 'assets/img/events/r8-club-taiko-1/result-07.webp', 'assets/img/events/r8-club-taiko-1/result-08.webp'],
   // r8-enetopia：結果画像を今の結果画像の形で描き直した（-v2）。古い結果画像を外す
   'r8-enetopia': ['assets/img/events/r8-enetopia/result-01.webp', 'assets/img/events/r8-enetopia/result-02.webp', 'assets/img/events/r8-enetopia/result-03.webp', 'assets/img/events/r8-enetopia/result-04.webp', 'assets/img/events/r8-enetopia/result-05.webp', 'assets/img/events/r8-enetopia/result-06.webp', 'assets/img/events/r8-enetopia/result-07.webp', 'assets/img/events/r8-enetopia/result-08.webp', 'assets/img/events/r8-enetopia/result-09.webp', 'assets/img/events/r8-enetopia/result-10.webp', 'assets/img/events/r8-enetopia/result-11.webp', 'assets/img/events/r8-enetopia/result-12.webp', 'assets/img/events/r8-enetopia/result-13.webp', 'assets/img/events/r8-enetopia/result-14.webp'],
   // r8-dunlop：結果画像を今の結果画像の形で描き直した（-v2）。古い結果画像を外す
@@ -25,6 +27,22 @@ export const EXTRA_HIDE_MATERIALS = {
 };
 
 export const EXTRA_MATERIALS = {
+  // 結果を今の結果画像の形（DrawResultExporter）で描き直したもの（2026.12.5。古い結果画像は EXTRA_HIDE_MATERIALS で外す）
+  'r8-club-taiko-1': {
+    result: {
+      images: [
+        { src: 'assets/img/events/r8-club-taiko-1/result-01-v2.webp', label: '男子1部', w: 2907, h: 1968 },
+        { src: 'assets/img/events/r8-club-taiko-1/result-02-v2.webp', label: '男子2部', w: 2907, h: 1968 },
+        { src: 'assets/img/events/r8-club-taiko-1/result-03-v2.webp', label: '男子3部', w: 2907, h: 1968 },
+        { src: 'assets/img/events/r8-club-taiko-1/result-04-v2.webp', label: '男子4部', w: 2907, h: 1968 },
+        { src: 'assets/img/events/r8-club-taiko-1/result-05-v2.webp', label: '男子5部', w: 2907, h: 1968 },
+        { src: 'assets/img/events/r8-club-taiko-1/result-06-v2.webp', label: '男子6部', w: 2907, h: 1968 },
+        { src: 'assets/img/events/r8-club-taiko-1/result-07-v2.webp', label: '男子7部', w: 2907, h: 1968 },
+        { src: 'assets/img/events/r8-club-taiko-1/result-08-v2.webp', label: '男子8部', w: 2412, h: 1598 },
+      ],
+      pdfs: [],
+    },
+  },
   // 結果を今の結果画像の形（DrawResultExporter）で描き直したもの（2026.12.5。古い結果画像は EXTRA_HIDE_MATERIALS で外す）
   'r8-enetopia': {
     result: {
