@@ -1,15 +1,15 @@
 ---
 // 全ページ上部の赤い帯。中止・延期など、来た人が最初に知るべきお知らせだけを出す。
 // 出すかどうかは、お知らせの「目立たせる」（管理画面のチェック）で決まる。
+// 日付は出さず、お知らせの short（要点だけの短い文。無ければ題名）を出す。
 // 「重要」の札は左に固定し、お知らせは右から左へ流す（ふつうのテロップ）。
 // 軽量モード（html.is-lite）と、端末で動きを減らす設定のときは流さず、全件を並べて表示する（CSS で切り替え）。
 import { siteData } from '../lib/cms.js';
-import { newsDate } from '../data/news.js';
 
 const { IMPORTANT_NEWS } = await siteData(Astro);
 const items = IMPORTANT_NEWS.slice(0, 3);
 // 流れる速さを文字数に合わせる（長いほど時間をかけ、読む速さをそろえる）
-const chars = items.reduce((n, x) => n + String(x.title).length + 8, 0);
+const chars = items.reduce((n, x) => n + String(x.short || x.title).length + 4, 0);
 const dur = Math.max(14, Math.round(chars * 0.32));
 ---
 
@@ -23,8 +23,7 @@ const dur = Math.max(14, Math.round(chars * 0.32));
             <ul class:list={['notice-bar__list', copy === 1 && 'notice-bar__list--copy']} aria-hidden={copy === 1 ? 'true' : undefined}>
               {items.map((n) => (
                 <li><a class="notice-bar__link" href={n.href} tabindex={copy === 1 ? -1 : undefined}>
-                  <span class="notice-bar__date">{newsDate(n.date).day}</span>
-                  <span class="notice-bar__title">{n.title}</span>
+                  <span class="notice-bar__title">{n.short || n.title}</span>
                 </a></li>
               ))}
             </ul>
