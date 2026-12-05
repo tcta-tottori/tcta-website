@@ -279,6 +279,17 @@ export const EXTRA_RESULT_VIDEOS = {
 
 // ドローのページの上に出すお知らせ（draw-<slug>.html。id はページ内の位置 #id に使う。お知らせのリンク先に #id を付ける）
 export const EXTRA_DRAW_NOTICES = {
+  // 鳥大オープンテニス大会（12/6）：天候のため開始を1時間遅らせる（主催の鳥取大学硬式庭球部から 2026.12.5 に依頼）
+  'r8-tottori-univ-winter': [
+    {
+      id: 'time-change',
+      head: '【12/6】開始時刻を1時間遅らせます',
+      lines: [
+        '天候が不安定なため、12月6日（日）の鳥大オープンテニス大会は開始時刻を1時間遅らせます。',
+        '受付は 9:00 から（もとは 8:30 から）、試合開始は 10:00（もとは 9:00）です。',
+      ],
+    },
+  ],
   // 2026 プリンスオープン（11/22）：当日の動画撮影（SNS・ホームページ用）。大会運営委員の了承を得て 2026.11.19 に告知
   'r8-prince-open': [
     {
@@ -466,6 +477,7 @@ export const EXTRA_CARDS = [
 ];
 
 export const EXTRA_NEWS = [
+  { slug: 'official-20261205-tottori-univ-delay', date: '2026-12-05', createdAt: '2026-12-05T12:00:00+09:00', category: '大会', important: true, title: '【12/6 鳥大オープン】天候のため開始を1時間遅らせます（受付 9:00〜・試合開始 10:00）', href: 'draw-r8-tottori-univ-winter.html#time-change' },
   { slug: 'official-20261203-tottori-univ-redraw', date: '2026-12-03', createdAt: '2026-12-03T09:00:00+09:00', category: '大会', title: '鳥大オープンテニス大会（12/6）の男子シングルスのドローを改訂版に差し替えました（リドロー）', href: 'draw-r8-tottori-univ-winter.html' },
   { slug: 'official-20261202-kensen-d-youtube', date: '2026-12-02', createdAt: '2026-12-02T19:22:00+09:00', category: '大会', title: '鳥取県テニス選手権 ダブルス（11/29）の動画を YouTube で公開しました', href: 'event-r8-no18.html#result' },
   { slug: 'official-20261202-tottori-univ-draw', date: '2026-12-02', createdAt: '2026-12-02T10:00:00+09:00', category: '大会', title: '鳥大オープンテニス大会（12/6）のドローを掲載しました', href: 'draw-r8-tottori-univ-winter.html' },
