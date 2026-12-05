@@ -15,6 +15,8 @@ const img = (slug, file, label) => ({ src: `assets/img/events/${slug}/${file}`, 
 
 // 管理画面（移行前の素材を含む）に残っているが、サイトに出さない画像・PDF（大会の slug → src の一覧）。events.js が素材を集めたあとに外す
 export const EXTRA_HIDE_MATERIALS = {
+  // r8-enetopia：結果画像を今の結果画像の形で描き直した（-v2）。古い結果画像を外す
+  'r8-enetopia': ['assets/img/events/r8-enetopia/result-01.webp', 'assets/img/events/r8-enetopia/result-02.webp', 'assets/img/events/r8-enetopia/result-03.webp', 'assets/img/events/r8-enetopia/result-04.webp', 'assets/img/events/r8-enetopia/result-05.webp', 'assets/img/events/r8-enetopia/result-06.webp', 'assets/img/events/r8-enetopia/result-07.webp', 'assets/img/events/r8-enetopia/result-08.webp', 'assets/img/events/r8-enetopia/result-09.webp', 'assets/img/events/r8-enetopia/result-10.webp', 'assets/img/events/r8-enetopia/result-11.webp', 'assets/img/events/r8-enetopia/result-12.webp', 'assets/img/events/r8-enetopia/result-13.webp', 'assets/img/events/r8-enetopia/result-14.webp'],
   // r8-dunlop：結果画像を今の結果画像の形で描き直した（-v2）。古い結果画像を外す
   'r8-dunlop': ['assets/img/events/r8-dunlop/result-01.webp', 'assets/img/events/r8-dunlop/result-02.webp', 'assets/img/events/r8-dunlop/result-03.webp', 'assets/img/events/r8-dunlop/result-04.webp', 'assets/img/events/r8-dunlop/result-05.webp', 'assets/img/events/r8-dunlop/result-06.webp', 'assets/img/events/r8-dunlop/result-07.webp', 'assets/img/events/r8-dunlop/result-08.webp', 'assets/img/events/r8-dunlop/result-09.webp', 'assets/img/events/r8-dunlop/result-10.webp', 'assets/img/events/r8-dunlop/result-11.webp'],
   // 第53回尾坂杯（令和7年度）：当日の写真のうち 1 枚（男子B級シングルス優勝の写真）を外す（2026.11.22 依頼）
@@ -23,6 +25,28 @@ export const EXTRA_HIDE_MATERIALS = {
 };
 
 export const EXTRA_MATERIALS = {
+  // 結果を今の結果画像の形（DrawResultExporter）で描き直したもの（2026.12.5。古い結果画像は EXTRA_HIDE_MATERIALS で外す）
+  'r8-enetopia': {
+    result: {
+      images: [
+        { src: 'assets/img/events/r8-enetopia/result-01-v2.webp', label: 'Aリーグ', w: 1760, h: 880 },
+        { src: 'assets/img/events/r8-enetopia/result-02-v2.webp', label: 'Bリーグ', w: 1760, h: 880 },
+        { src: 'assets/img/events/r8-enetopia/result-03-v2.webp', label: 'Cリーグ', w: 1783, h: 884 },
+        { src: 'assets/img/events/r8-enetopia/result-04-v2.webp', label: 'Dリーグ', w: 1760, h: 880 },
+        { src: 'assets/img/events/r8-enetopia/result-05-v2.webp', label: 'Eリーグ', w: 1771, h: 882 },
+        { src: 'assets/img/events/r8-enetopia/result-06-v2.webp', label: 'Fリーグ', w: 1861, h: 894 },
+        { src: 'assets/img/events/r8-enetopia/result-07-v2.webp', label: 'Gリーグ', w: 1861, h: 894 },
+        { src: 'assets/img/events/r8-enetopia/result-08-v2.webp', label: 'Hリーグ', w: 1760, h: 880 },
+        { src: 'assets/img/events/r8-enetopia/result-09-v2.webp', label: 'Iリーグ', w: 1760, h: 880 },
+        { src: 'assets/img/events/r8-enetopia/result-10-v2.webp', label: 'Jリーグ', w: 1801, h: 886 },
+        { src: 'assets/img/events/r8-enetopia/result-11-v2.webp', label: 'Kリーグ', w: 1843, h: 892 },
+        { src: 'assets/img/events/r8-enetopia/result-12-v2.webp', label: '1位トーナメント', w: 2742, h: 1972 },
+        { src: 'assets/img/events/r8-enetopia/result-13-v2.webp', label: '2位トーナメント', w: 2568, h: 1942 },
+        { src: 'assets/img/events/r8-enetopia/result-14-v2.webp', label: '3位トーナメント', w: 2592, h: 1948 },
+      ],
+      pdfs: [],
+    },
+  },
   // 結果を今の結果画像の形（DrawResultExporter）で描き直したもの（2026.12.5。古い結果画像は EXTRA_HIDE_MATERIALS で外す）
   'r8-dunlop': {
     result: {

@@ -597,18 +597,18 @@
   {
    "label": "1位トーナメント",
    "sheets": [
-    "result-01",
-    "result-02",
-    "result-03",
-    "result-04",
-    "result-05",
-    "result-06",
-    "result-07",
-    "result-08",
-    "result-09",
-    "result-10",
-    "result-11",
-    "result-12"
+    "result-01-v2",
+    "result-02-v2",
+    "result-03-v2",
+    "result-04-v2",
+    "result-05-v2",
+    "result-06-v2",
+    "result-07-v2",
+    "result-08-v2",
+    "result-09-v2",
+    "result-10-v2",
+    "result-11-v2",
+    "result-12-v2"
    ],
    "photos": [
     "photo-01",
@@ -626,7 +626,7 @@
   {
    "label": "2位トーナメント",
    "sheets": [
-    "result-13"
+    "result-13-v2"
    ],
    "photos": [
     "photo-05",
@@ -644,7 +644,7 @@
   {
    "label": "3位トーナメント",
    "sheets": [
-    "result-14"
+    "result-14-v2"
    ],
    "photos": [
     "photo-09",
