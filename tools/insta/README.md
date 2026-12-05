@@ -35,7 +35,7 @@ node tools/insta/render.cjs <spec.json> <出力フォルダ>
 - `draw`: `body`（種目と人数など）
 - `update`: `changes`（変更点の配列）
 - `result`: `photo`（優勝写真）、`champions` `[[種目, 名前]]`
-- `alert`: `rows`、`body`、`headlineSize`、`cardTop`
+- `alert`: `rows`、`body`、`headlineSize`、`cardTop`、`keyWidth`（表の見出しの幅。既定 160）
 - `info`: `tag`（例 "落とし物"）、`rows`、`body`、`photo`、`cardTop`
 - `video`: `photo`（サムネイル）、`body`
 

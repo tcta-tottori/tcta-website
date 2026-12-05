@@ -53,7 +53,7 @@ const d = spec.date || {};
 const dateChip = (color, ring) => d.m ? `<div style="display:inline-flex;align-items:center;gap:22px;border:3px solid ${ring};padding:10px 26px;color:${color}">
   <b style="font:800 54px/1 Barlow">${d.m}.${d.d}</b><span style="font:700 26px Barlow;letter-spacing:.2em">${WEEK[d.w] || ''}</span>
   ${spec.venue ? `<span style="width:2px;height:40px;background:${ring}"></span><span style="font:700 30px 'Noto Sans JP'">${spec.venue}</span>` : ''}</div>` : '';
-const rowsHtml = (rows, dot, line, keyc) => (rows || []).map(([a, b]) => `<div style="display:flex;gap:30px;padding:16px 14px;border-bottom:1px solid ${line};align-items:center"><span style="width:14px;height:14px;background:${dot};flex:none"></span><span style="width:110px;color:${keyc};flex:none">${a}</span><b style="font-weight:700;line-height:1.35">${br(b)}</b></div>`).join('');
+const rowsHtml = (rows, dot, line, keyc) => (rows || []).map(([a, b]) => `<div style="display:flex;gap:30px;padding:16px 14px;border-bottom:1px solid ${line};align-items:center"><span style="width:14px;height:14px;background:${dot};flex:none"></span><span style="width:${spec.keyWidth || 160}px;white-space:nowrap;color:${keyc};flex:none">${a}</span><b style="font-weight:700;line-height:1.35">${br(b)}</b></div>`).join('');
 const titleBlock = (ink, labelInk, accent, top = 120) => `<div style="position:absolute;left:66px;top:${top}px;right:66px">
   <div class="lbl" style="color:${labelInk}"><i style="background:${accent}"></i>${T.word} · TOTTORI TENNIS</div>
   ${spec.year ? `<p style="margin-top:34px;font:700 40px 'Noto Sans JP';color:${ink}">${spec.year}</p>` : ''}
@@ -190,7 +190,7 @@ ${s.sub ? `<p style="position:absolute;left:60px;top:244px;font:700 28px 'Noto S
 <img src="${LOGO}" style="position:absolute;right:60px;bottom:38px;height:46px">`;
 
 // ── ストーリーズ：フィードの各ページを種類の色の台紙に載せる ──
-const story = (img, i) => `${FONTS}<style>*{margin:0;padding:0;box-sizing:border-box}body{width:1080px;height:1920px;background:${T.bg === '#ffffff' ? '#111' : T.bg};font-family:'Noto Sans JP';color:${['update', 'info'].includes(spec.type) ? '#111' : '#fff'};position:relative;overflow:hidden}</style>
+const story = (img, i) => `${FONTS}<style>*{margin:0;padding:0;box-sizing:border-box}body{width:1080px;height:1920px;background:${{ entry: '#111', alert: '#9a3412', draw: '#071629', result: '#000' }[spec.type] || T.bg};font-family:'Noto Sans JP';color:${['update', 'info'].includes(spec.type) ? '#111' : '#fff'};position:relative;overflow:hidden}</style>
 <div style="position:absolute;left:0;right:0;top:0;height:12px;background:${spec.type === 'entry' ? '#d8232a' : spec.type === 'update' ? '#111' : T.accent}"></div>
 <div style="position:absolute;left:60px;top:150px;right:60px">
   <div style="display:flex;align-items:center;gap:14px;font:700 26px Barlow;letter-spacing:.3em;opacity:.85"><span style="width:50px;height:4px;background:currentColor"></span>${T.word} ${N > 1 ? `${i + 1}/${N}` : ''}</div>
