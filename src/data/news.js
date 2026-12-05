@@ -126,6 +126,8 @@ export function buildNews(rows, now = new Date()) {
       date: String(n.date).slice(0, 10).replace(/-/g, '.'),
       category: CATEGORY_KEY[n.category] ?? 'info',
       title: n.title,
+      // 上部の赤い帯に出す短い文（要点だけ）。無ければ題名をそのまま出す
+      short: n.short || '',
       href: n.href || 'index.html',
       important: !!n.important,
       kind: '', // 下で newsKind が入れる
