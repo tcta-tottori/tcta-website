@@ -4824,33 +4824,69 @@ button.dl-item { width: 100%; text-align: left; }
   .result-tags .badge--tint, .result-tags .dl-item__type { display: none; }
 }
 
-/* 年度の選択。令和・平成の2段に分け、年の数字だけをそれぞれ 1 行に並べる（収まらない分は横スクロール：.hscroll） */
+/* 年度の選択。令和・平成を通して 1 列（収まらない分は横スクロール：.hscroll）。
+   タブは和暦の札（R8・H16）の下に大きな西暦（2026）。右上を斜めに落とした角で、選ぶと赤。
+   元号の変わり目に縦書きの元号（.year-era）。平成の年度は札の色を墨にして、令和と見分けられるようにする */
 .year-picker {
-  display: grid;
-  gap: 12px;
-  padding: 20px 0;
+  padding: 18px 0 14px;
   border-top: 1px solid var(--gray-200);
   border-bottom: 1px solid var(--gray-200);
   margin-bottom: 40px;
 }
-.year-picker__era { display: grid; grid-template-columns: 48px 1fr; gap: 12px; align-items: start; }
-.year-picker__label { padding-top: 8px; font: 700 13px/1.4 var(--fjp); letter-spacing: .08em; color: var(--gray-500); }
-.year-picker__years { gap: 6px; padding: 2px 0; }
-.year-tab {
-  min-width: 52px;
-  padding: 7px 10px;
-  border: 1px solid var(--gray-300);
-  border-radius: var(--radius);
-  background: var(--white);
-  font: 700 15px/1 var(--flt);
-  letter-spacing: .02em;
+.year-picker__years { gap: 8px; padding: 4px 2px 6px; align-items: stretch; }
+.year-era {
+  flex: none;
+  display: flex; align-items: center; gap: 4px;
+  writing-mode: vertical-rl;
+  padding: 2px 6px 2px 2px;
+  margin-left: 6px;
+  border-right: 2px solid var(--gray-800);
   color: var(--gray-800);
-  transition: all .2s ease;
 }
-.year-tab__unit { margin-left: 2px; font: 500 10px/1 var(--fjp); color: var(--gray-500); }
-.year-tab:hover { border-color: var(--red); color: var(--red); }
-.year-tab.is-active { background: var(--red); border-color: var(--red); color: #fff; }
-.year-tab.is-active .year-tab__unit { color: rgba(255, 255, 255, .8); }
+.year-era:first-child { margin-left: 0; }
+.year-era__jp { font: 900 13px/1 var(--fjp); letter-spacing: .2em; }
+.year-era__en { font: 700 9px/1 var(--flt); letter-spacing: .18em; color: var(--gray-500); }
+.year-tab {
+  --tab-cut: 12px;
+  position: relative;
+  flex: none;
+  display: flex; flex-direction: column; align-items: flex-start; gap: 6px;
+  min-width: 76px;
+  padding: 9px 14px 10px 12px;
+  border: 0;
+  background: var(--gray-100);
+  clip-path: polygon(0 0, calc(100% - var(--tab-cut)) 0, 100% var(--tab-cut), 100% 100%, 0 100%);
+  color: var(--gray-800);
+  text-align: left;
+  cursor: pointer;
+  transition: background .2s ease, color .2s ease, transform .2s ease;
+}
+.year-tab::after {           /* 下の細い帯。選ぶと赤く伸びる */
+  content: ""; position: absolute; left: 0; bottom: 0; height: 3px; width: 0;
+  background: var(--red); transition: width .25s ease;
+}
+.year-tab__wa {
+  display: inline-flex; align-items: baseline; gap: 1px;
+  padding: 3px 7px 2px;
+  border-radius: 3px;
+  background: var(--red);
+  color: #fff;
+  font: 700 12px/1 var(--flt);
+  letter-spacing: .04em;
+}
+.year-tab--h .year-tab__wa { background: var(--gray-800); }
+.year-tab__era { font-size: 10px; margin-right: 1px; opacity: .85; }
+.year-tab__ad { font: 700 22px/1 var(--flt); letter-spacing: .03em; }
+.year-tab:hover { background: var(--gray-200); transform: translateY(-2px); }
+.year-tab:hover::after { width: 100%; }
+.year-tab:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+.year-tab.is-active { background: var(--red); color: #fff; }
+.year-tab.is-active::after { width: 100%; background: #111; }
+.year-tab.is-active .year-tab__wa { background: #fff; color: var(--red); }
+@media (max-width: 639px) {
+  .year-tab { min-width: 66px; padding: 8px 12px 9px 10px; }
+  .year-tab__ad { font-size: 19px; }
+}
 
 /* 年度の見出し。ページ上部の見出しと同じ形（赤い四角の横に西暦、その下に「令和元年度」の太字）。
    右に縞の入った大きな西暦（.ghost と同じ色と縞）。大会数は出さない。
