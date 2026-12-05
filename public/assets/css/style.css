@@ -862,22 +862,52 @@ body.jsrv .ghost.on { opacity: 1; transform: translateY(-50%); }
 .nav__link:hover::after, .nav__link.is-active::after { left: 0; right: 0; }
 .nav__link:hover { color: var(--ink); }
 
-/* 重要なお知らせの帯（中止・延期）。ヘッダーの直下に赤で出す。 */
+/* 重要なお知らせの帯（中止・延期・時間変更）。ヘッダーの直下に赤で出す。 */
 .notice-bar { background: var(--red); color: #fff; }
-.notice-bar__inner { display: flex; align-items: flex-start; gap: 14px; padding-top: 10px; padding-bottom: 10px; }
+.notice-bar__inner { display: flex; align-items: center; gap: 14px; padding-top: 10px; padding-bottom: 10px; }
 .notice-bar__label {
   flex: none;
-  margin-top: 2px;
+  position: relative;
+  z-index: 1;
   padding: 3px 8px;
   border: 1px solid rgba(255, 255, 255, .8);
   font: 700 11px/1 var(--fjp);
   letter-spacing: .12em;
 }
-.notice-bar__list { list-style: none; margin: 0; padding: 0; min-width: 0; display: grid; gap: 4px; }
-.notice-bar__link { display: flex; gap: 10px; align-items: baseline; color: #fff; font: 700 14px/1.6 var(--fjp); }
+/* 流れるテロップ。「重要」の札は固定し、右の枠の中だけを流す（左右の端は下地の色へなじませる） */
+.notice-bar__view {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 24px, #000 calc(100% - 24px), transparent 100%);
+          mask-image: linear-gradient(90deg, transparent 0, #000 24px, #000 calc(100% - 24px), transparent 100%);
+}
+.notice-bar__track { display: flex; width: max-content; animation: notice-marquee var(--notice-dur, 20s) linear infinite; }
+.notice-bar__view:hover .notice-bar__track,
+.notice-bar__view:focus-within .notice-bar__track { animation-play-state: paused; }
+.notice-bar__list { list-style: none; margin: 0; padding: 0 0 0 24px; display: flex; flex: none; gap: 56px; padding-right: 32px; }
+.notice-bar__link { display: flex; gap: 10px; align-items: baseline; color: #fff; font: 700 14px/1.6 var(--fjp); white-space: nowrap; }
 .notice-bar__link:hover { color: #fff; text-decoration: underline; }
 .notice-bar__date { flex: none; font: 600 12px/1.6 var(--flt); letter-spacing: .06em; opacity: .85; }
 .notice-bar__title { min-width: 0; }
+@keyframes notice-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+/* 軽量モード・動きを減らす設定：流さず、全件を縦に並べて全文を出す */
+.is-lite .notice-bar__view { -webkit-mask-image: none; mask-image: none; }
+.is-lite .notice-bar__track { animation: none; width: auto; display: block; }
+.is-lite .notice-bar__list { display: grid; gap: 4px; padding: 0; }
+.is-lite .notice-bar__list--copy { display: none; }
+.is-lite .notice-bar__link { white-space: normal; }
+.is-lite .notice-bar__inner { align-items: flex-start; }
+.is-lite .notice-bar__label { margin-top: 2px; }
+@media (prefers-reduced-motion: reduce) {
+  .notice-bar__view { -webkit-mask-image: none; mask-image: none; }
+  .notice-bar__track { animation: none; width: auto; display: block; }
+  .notice-bar__list { display: grid; gap: 4px; padding: 0; }
+  .notice-bar__list--copy { display: none; }
+  .notice-bar__link { white-space: normal; }
+  .notice-bar__inner { align-items: flex-start; }
+  .notice-bar__label { margin-top: 2px; }
+}
 
 /* 画面右上の赤ブロック（お問い合わせ） */
 .header-contact {
