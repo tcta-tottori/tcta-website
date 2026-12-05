@@ -54,7 +54,7 @@ node tools/insta/render.cjs <spec.json> <出力フォルダ>
 
 ## 大会当日の天気予報（ストーリーズ）
 
-天気の投稿は上の型とは別の `tools/insta/weather.cjs` で作る。写真を全面に敷き、時間ごとの天気・気温・雨量・風（向き・速さ）を並べる。
+天気の投稿は上の型とは別の `tools/insta/weather.cjs` で作る。写真を全面に敷き、時間ごとの天気をグラフで見せる（気温＝折れ線、1時間の雨量＝棒、風＝吹いていく向きの矢印と速さ、`start` の時刻に「試合開始」の点線）。
 
 ```bash
 node tools/insta/weather.cjs <spec.json> <出力フォルダ>   # → story-weather.jpg
