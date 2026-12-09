@@ -7,3 +7,10 @@
 - **インスタの投稿画像は投稿の種類ごとの型で作る。**
   受付開始・締切だけが日付の赤帯。ドロー・改訂・結果・中止や延期・お知らせ・動画は色と形を変えた別の型にする。
   `insta-post` スキル（`.claude/skills/insta-post/SKILL.md`）と `tools/insta/README.md` に従い、`tools/insta/render.cjs` で作る。
+
+# ほかの AI エージェントと共通の手引き
+
+Gemini（Antigravity）など、ほかのエージェントからも同じ決まりで更新できるよう、全体の手引きを `AGENTS.md` に置いている。
+上の「作業の決まり」を変えるときは、`AGENTS.md` の同じ箇所も合わせて直す。
+
+@AGENTS.md
