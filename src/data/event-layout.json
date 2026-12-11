@@ -1676,5 +1676,32 @@
     "優勝 三澤・青柳 ペア"
    ]
   }
+ ],
+ "r8-tottori-univ-winter": [
+  {
+   "label": "男子シングルス",
+   "sheets": [
+    "result-01"
+   ],
+   "photos": [
+    "photo-01",
+    "photo-02"
+   ],
+   "captions": [
+    "優勝 船川 凌我",
+    "準優勝 檜垣 直斗"
+   ]
+  },
+  {
+   "label": "女子シングルス",
+   "sheets": [
+    "result-02"
+   ],
+   "photos": [],
+   "captions": [
+    "優勝 桑嶋 千咲",
+    "準優勝 工藤 花心"
+   ]
+  }
  ]
 }
