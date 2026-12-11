@@ -292,6 +292,24 @@ export const EXTRA_MATERIALS = {
       ],
       pdfs: [{ src: 'assets/pdf/events/r8-tottori-univ-winter/R8鳥大オープンシングルスドロー（改訂版）.pdf', label: 'R8鳥大オープン シングルス ドロー（男子改訂版）', kb: 308 }],
     },
+    // 結果（2026.12.11。鳥取大学硬式庭球部から届いたもの）と、男子の入賞者の写真（女子は掲載を希望されなかったので載せない）
+    result: {
+      images: [
+        { src: 'assets/img/events/r8-tottori-univ-winter/result-01.webp', label: '男子シングルス', w: 1359, h: 2223 },
+        { src: 'assets/img/events/r8-tottori-univ-winter/result-02.webp', label: '女子シングルス', w: 1382, h: 438 },
+      ],
+      pdfs: [
+        { src: 'assets/pdf/events/r8-tottori-univ-winter/R8鳥大オープン男子シングルス結果.pdf', label: 'R8鳥大オープン 男子シングルス 結果', kb: 281 },
+        { src: 'assets/pdf/events/r8-tottori-univ-winter/R8鳥大オープン女子シングルス結果.pdf', label: 'R8鳥大オープン 女子シングルス 結果', kb: 119 },
+      ],
+    },
+    photo: {
+      images: [
+        { src: 'assets/img/events/r8-tottori-univ-winter/photo-01.webp', label: '男子シングルス 優勝 船川 凌我', w: 1400, h: 1050 },
+        { src: 'assets/img/events/r8-tottori-univ-winter/photo-02.webp', label: '男子シングルス 準優勝 檜垣 直斗', w: 1400, h: 1050 },
+      ],
+      pdfs: [],
+    },
   },
   // 鳥取県テニス選手権 シングルス：ドロー（2026.10.30。選手の所属を訂正した版）
   'r8-kensen-singles': {
@@ -574,6 +592,7 @@ export const EXTRA_CARDS = [
 
 // short … 全ページ上部の赤い帯（important のとき）に出す短い文。要点だけにする（無ければ title を出す）
 export const EXTRA_NEWS = [
+  { slug: 'official-20261211-tottori-univ-result', date: '2026-12-11', createdAt: '2026-12-11T14:00:00+09:00', category: '大会', title: '鳥大オープンテニス大会（12/6）の結果を掲載しました（男子優勝 船川 凌我・女子優勝 桑嶋 千咲）', href: 'result-r8-tottori-univ-winter.html' },
   { slug: 'official-20261205-tottori-univ-delay', date: '2026-12-05', createdAt: '2026-12-05T12:00:00+09:00', category: '大会', title: '【12/6 鳥大オープン】天候のため開始を1時間遅らせます（受付 9:00〜・試合開始 10:00）', href: 'draw-r8-tottori-univ-winter.html#time-change' },
   { slug: 'official-20261203-tottori-univ-redraw', date: '2026-12-03', createdAt: '2026-12-03T09:00:00+09:00', category: '大会', title: '鳥大オープンテニス大会（12/6）の男子シングルスのドローを改訂版に差し替えました（リドロー）', href: 'draw-r8-tottori-univ-winter.html' },
   { slug: 'official-20261202-kensen-d-youtube', date: '2026-12-02', createdAt: '2026-12-02T19:22:00+09:00', category: '大会', title: '鳥取県テニス選手権 ダブルス（11/29）の動画を YouTube で公開しました', href: 'event-r8-no18.html#result' },
