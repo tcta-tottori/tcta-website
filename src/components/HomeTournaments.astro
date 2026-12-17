@@ -38,9 +38,10 @@ const extAttrs = (href) => (/^https?:/.test(href ?? '') ? { target: '_blank', re
       const badge = STATUS[t.status] ?? STATUS.soon;
       const href = t.action?.href ?? null;
       // 受付終了の大会は、バッジを「受付終了」ではなく開催日までの残りの日数（「開催まで あと6日」「明日開催」）にする。赤の塗りつぶしに白文字（受付中と同じ色）
-      const left = t.status === 'closed' ? closedLeftText(t.date) : null;
+      // 受付中の区画から移ってくる大会（deferIso）は、移ったあとの姿（受付終了）で書いておき、締切の日の 20:00 まで隠す
+      const left = t.status === 'closed' || t.deferIso ? closedLeftText(t.date) : null;
       return (
-        <li data-tags={t.tags} class={i >= pcFrom ? 'tl-pc' : undefined}>
+        <li data-tags={t.tags} class={i >= pcFrom ? 'tl-pc' : undefined} data-show-after-due={t.deferIso} hidden={t.deferIso ? true : undefined}>
           <div class:list={['entry-row', 'entry-row--tl', reveal && 'rv', t.status === 'past' && 'entry-row--past']} style={reveal ? `transition-delay:${0.1 + Math.min(i, 8) * 0.06}s` : undefined}>
             <span class="entry-row__date">
               <span class="entry-row__label">開催日</span>
@@ -74,7 +75,7 @@ const extAttrs = (href) => (/^https?:/.test(href ?? '') ? { target: '_blank', re
             </span>
             <span class="entry-row__status"><span class="visually-hidden">状態：</span>{left
               ? <span class="badge badge--open badge--count">{left}</span>
-              : <span class={`badge ${badge.badge}`}>{badge.label}</span>}</span>
+              : <span class={`badge ${t.deferIso ? STATUS.closed.badge : badge.badge}`}>{t.deferIso ? STATUS.closed.label : badge.label}</span>}</span>
             <span class="entry-row__btns">
               {(t.buttons ?? []).map((b) =>
                 b.href
