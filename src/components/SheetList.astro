@@ -2,7 +2,7 @@
 // 要項・ドロー・結果表などの紙面を、その場で読める大きさで並べる（拡大ボタンは付けない。タップで全画面）。
 // images: [{ src, label, w, h }]、pdfs: [{ src, label, kb }]（PDF はサイト共通のボタン PdfButton.astro で並べる）
 import PdfButton from './PdfButton.astro';
-const { images = [], pdfs = [], alt } = Astro.props;
+const { images = [], pdfs = [], alt, captions = true } = Astro.props;
 const isWide = (img) => img.w / img.h > 1.5;
 ---
 
@@ -11,7 +11,7 @@ const isWide = (img) => img.w / img.h > 1.5;
     {images.map((img) => (
       <a class:list={['sheet', isWide(img) && 'sheet--wide']} href={img.src}>
         <img src={img.src} alt={`${alt}｜${img.label ?? ''}`} width={img.w} height={img.h} loading="lazy" decoding="async">
-        {img.label && <span class="sheet__cap">{img.label}</span>}
+        {captions && img.label && <span class="sheet__cap">{img.label}</span>}
       </a>
     ))}
   </div>

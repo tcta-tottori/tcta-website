@@ -45,7 +45,8 @@ if (draw.images.some((img) => img.day)) {
       {days.map((g) => (
         <section class="division rv" id={g.id}>
           <h3 class="sub-head">{g.head}<span class="sub-head__place">　{g.place}</span></h3>
-          <SheetList images={g.images} alt={`${e.name} ドロー`} />
+          {/* 種目名はドロー表の画像の中にあるので、画像の下に名前は出さない */}
+          <SheetList images={g.images} alt={`${e.name} ドロー`} captions={false} />
         </section>
       ))}
       {draw.pdfs.length > 0 && <div class="rv"><SheetList pdfs={draw.pdfs} alt={`${e.name} ドロー`} /></div>}
