@@ -80,6 +80,9 @@ const byDay = (t) => {
     event: d.event,
     venue: d.place,
     title: d.label ? `${t.title}（${d.label}）` : t.title,
+    // ドローを載せていない期（drawLabels に無い期）は、「ドロー」のボタンを押せないようにする
+    ...(CALENDAR_DAYS[t.slug].drawLabels && !CALENDAR_DAYS[t.slug].drawLabels.includes(d.label)
+      ? { buttons: (t.buttons ?? []).map((b) => (b.key === 'draw' ? { ...b, href: null } : b)) } : {}),
     ...(d.date < today ? { status: 'past' } : {}),
     // 期ごとに締切が分かれる大会は、いま受け付けている期の行だけ「受付中」
     ...(ENTRY_OPEN.some((e) => e.slug === t.slug && e.title === `${t.title}（${d.label}）`) ? { status: 'open' } : {}),
