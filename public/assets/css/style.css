@@ -2075,14 +2075,16 @@ a.entry-row:hover .sqbtn { background: var(--red); border-color: var(--red); col
 /* 大会名は意味の切れ目（EntryOpen.astro の nameParts が入れる <wbr>）でだけ折り返す（流さないとき） */
 .entry-row__name { flex: 1; min-width: 0; font: 700 16px/1.5 var(--fjp); letter-spacing: .02em; word-break: keep-all; transition: color .3s ease; }
 /* 種目｜会場。スマホは中央で分けて左揃え（列の幅と間は1段目と同じ） */
-.entry-row__meta { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 14px; row-gap: 4px; }
+/* 種目と会場は横に並べ、会場は会場名の長さぶん（半分まで）、種目は残りの幅ぜんぶを使う（会場とは重ならない） */
+.entry-row__meta { display: flex; flex-wrap: nowrap; align-items: flex-start; column-gap: 14px; row-gap: 4px; }
+.entry-row__meta > .entry-row__event:not(.entry-row__venue) { flex: 1 1 0; min-width: 0; }
 .entry-row__event { display: flex; align-items: flex-start; gap: 6px; min-width: 0; font: 500 13px/1.6 var(--fjp); color: var(--gray-800); word-break: keep-all; }
 .entry-row__event > .mq { flex: 1; min-width: 0; }
 .entry-row__ico { flex: none; width: 14px; height: 14px; margin-top: 4px; color: var(--red); }  /* 種目のアイコン・会場の地図のピンとも赤（大会カードと同じ） */
 .entry-row__venue .venue-logo { height: 1.25em; vertical-align: -.28em; }
 /* 会場：ピンのアイコンを右端に置き、その左に会場名（右寄せ）。スマホは右の列の右端、広い画面では会場がその行の右端 */
-.entry-row__venue { flex-direction: row-reverse; text-align: right; }
-.entry-row__venue > .mq { text-align: right; }
+.entry-row__venue { flex: 0 1 auto; max-width: 50%; margin-left: auto; flex-direction: row-reverse; text-align: right; }
+.entry-row__venue > .mq { flex: 0 1 auto; text-align: right; }
 .entry-row__venue > .mq .mq__inner { display: block; }
 .entry-row .sqbtn { display: none; }
 
@@ -2143,10 +2145,6 @@ a.entry-row:hover .sqbtn { background: var(--red); border-color: var(--red); col
   .entry-row__day { font-size: 30px; }
   .entry-row .sqbtn { display: inline-flex; grid-area: arrow; }
   .entry-row__main { gap: 6px; }
-  /* 種目と会場は横に並べ、入り切らないときだけ会場が次の行に下がる */
-  .entry-row__meta { display: flex; flex-wrap: wrap; gap: 4px 18px; }
-  .entry-row__event > .mq { flex: initial; }
-  .entry-row__venue { margin-left: auto; }
   .entry-row__date.entry-row__due { justify-self: start; text-align: left; }
   .entry-left--sp { display: none; }
   .entry-left--tb { display: table; margin-top: 8px; }
