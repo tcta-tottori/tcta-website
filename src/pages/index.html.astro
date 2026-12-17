@@ -11,6 +11,7 @@ import { todayJST, dueDate } from '../data/schedule.js';
 import { LINK_ROWS, LINK_GROUPS } from '../data/links.js';
 import { NEWS_VISIBLE, NEWS_VISIBLE_PC, NEWS_KINDS } from '../data/news.js';
 import ScheduleCalendar from '../components/ScheduleCalendar.astro';
+import { CALENDAR_DAYS } from '../data/official-extra.js';
 
 // 大会カード・お知らせは EmDash から（1 リクエストに 1 回だけ読む）
 const { TOURNAMENTS, NEWS } = await siteData(Astro);
@@ -51,15 +52,33 @@ const keepFrom = (() => {
   return new Date(Date.UTC(y, m - 1, d - HOME_KEEP_DAYS)).toISOString().slice(0, 10).replace(/-/g, '.');
 })();
 // そのうち要項が出ている大会（要項のボタンに行き先がある。速報中のものも）は、件数で切らずにすべて出す（VIEW ALL は置かない）
-const HOME_TOURNAMENTS = TOURNAMENTS.filter((t) => t.date > keepFrom)
-  .filter((t) => (t.buttons ?? []).some((b) => (b.key === 'outline' && b.href) || b.live))
-  // エントリー受付中の区画に出している大会は、はじめは隠して並べておく（同じ大会が2か所に並ばないように）。
-  // 締切の日の 20:00 を過ぎると、受付中の区画から外れるのと同時に、ここに出る（キャッシュされた古いページでも。main.js の initEntryClose）
+// 何日かにわたる大会（尾坂杯など。official-extra.js の CALENDAR_DAYS）は、開催日ごとの行に分ける（カレンダーと同じ）。
+//   開催日・種目・会場をその日のものにし、大会名の後ろに（前期）などを付ける。その日がもう過ぎていれば「終了」の行にする
+const today = todayJST();
+const byDay = (t) => {
+  const days = CALENDAR_DAYS[t.slug]?.days;
+  if (!days?.length) return [t];
+  return days.map((d) => ({
+    ...t,
+    date: d.date.replace(/-/g, '.'),
+    event: d.event,
+    venue: d.place,
+    title: d.label ? `${t.title}（${d.label}）` : t.title,
+    ...(d.date < today ? { status: 'past' } : {}),
+  }));
+};
+const HOME_TOURNAMENTS = TOURNAMENTS
   .flatMap((t) => {
-    if (!ENTRY_OPEN.includes(t)) return [t];
+    // エントリー受付中の区画に出している大会は、はじめは隠して並べておく（同じ大会が2か所に並ばないように）。
+    // 締切の日の 20:00 を過ぎると、受付中の区画から外れるのと同時に、ここに出る（キャッシュされた古いページでも。main.js の initEntryClose）
+    if (!ENTRY_OPEN.includes(t)) return byDay(t);
     const iso = dueDate(String(t.due ?? '').trim().match(/^\d{1,2}\/\d{1,2}/)?.[0], t.date.replace(/\./g, '-'));
-    return iso ? [{ ...t, deferIso: iso }] : []; // 締切の日付が読めない大会は、これまでどおりこちらには出さない
-  });
+    return iso ? byDay(t).map((x) => ({ ...x, deferIso: iso })) : []; // 締切の日付が読めない大会は、これまでどおりこちらには出さない
+  })
+  .filter((t) => t.date > keepFrom)
+  // そのうち要項が出ている大会（要項のボタンに行き先がある。速報中のものも）は、件数で切らずにすべて出す（VIEW ALL は置かない）
+  .filter((t) => (t.buttons ?? []).some((b) => (b.key === 'outline' && b.href) || b.live))
+  .sort((a, b) => a.date.localeCompare(b.date));
 ---
 
 <Base
