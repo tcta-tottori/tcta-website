@@ -124,9 +124,9 @@ export const EXTRA_MATERIALS = {
     // 前期（ダブルス）のドロー（2026.12.17。12/27・1/3・1/9 の3日分。後期のドローは 2/6 のドロー会議のあとに追加する）
     draw: {
       images: [
-        { src: 'assets/img/events/r8-no19/draw-01.webp', label: '12/27 男子45歳以上・65歳以上ダブルス', w: 1542, h: 1581 },
-        { src: 'assets/img/events/r8-no19/draw-02.webp', label: '1/3 男子A級ダブルス', w: 1585, h: 667 },
-        { src: 'assets/img/events/r8-no19/draw-03.webp', label: '1/9 男子B級・女子45歳以上ダブルス', w: 1479, h: 1645 },
+        { src: 'assets/img/events/r8-no19/draw-01.webp', label: '男子45歳以上・65歳以上ダブルス', w: 1542, h: 1581, day: { id: 'd20261227', head: '12月27日（日）', place: '鳥取市民体育館' } },
+        { src: 'assets/img/events/r8-no19/draw-02.webp', label: '男子A級ダブルス', w: 1585, h: 667, day: { id: 'd20270103', head: '1月3日（日）', place: '鳥取市民体育館' } },
+        { src: 'assets/img/events/r8-no19/draw-03.webp', label: '男子B級・女子45歳以上ダブルス', w: 1479, h: 1645, day: { id: 'd20270109', head: '1月9日（土）', place: '鳥取産業体育館' } },
       ],
       pdfs: [{ src: 'assets/pdf/events/r8-no19/尾坂杯前期ドロー.pdf', label: '尾坂杯 前期ダブルス ドロー（要項つき）', kb: 223 }],
     },
@@ -580,6 +580,8 @@ export const CALENDAR_DAYS = {
       { date: '2027-02-23', label: '後期', event: '男子A級・女子A級・B級・45歳以上シングルス（産業体育館）／男子C級・45歳以上・55歳以上・65歳以上シングルス（市民体育館）', place: '鳥取産業体育館・鳥取市民体育館' },
     ],
     more: [{ due: '2027-02-05', draw: '2027-02-06', label: '後期' }],
+    // トップの直近大会で「ドロー」のボタンを押せるようにする期（days の label）。ドローを載せた期だけ。後期のドローを載せたら '後期' を足す
+    drawLabels: ['前期'],
   },
 };
 

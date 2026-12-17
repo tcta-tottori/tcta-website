@@ -11,6 +11,16 @@ const e = eventBySlug(Astro.params.slug);
 const draw = e?.sections.find((s) => s.key === 'draw');
 if (!e || !draw) return Astro.rewrite('/404');
 const notices = EXTRA_DRAW_NOTICES[e.slug] ?? [];
+// 画像に day（{ id, head, place }）があれば、日程ごとにまとめる（順番は画像の順）
+const days = [];
+if (draw.images.some((img) => img.day)) {
+  for (const img of draw.images) {
+    const key = img.day?.id ?? 'other';
+    let g = days.find((x) => x.id === key);
+    if (!g) { g = { ...(img.day ?? { head: 'そのほか', place: '' }), id: key, images: [] }; days.push(g); }
+    g.images.push(img);
+  }
+}
 ---
 
 <EventSection e={e} label="ドロー" en="Draw" revisionKeys={['draw']} countdown>
@@ -23,6 +33,25 @@ const notices = EXTRA_DRAW_NOTICES[e.slug] ?? [];
     </aside>
   ))}
   <p class="note rv" style="margin-bottom:0">{draw.lead}</p>
-  <div class="rv"><SheetList images={draw.images} pdfs={draw.pdfs} alt={`${e.name} ドロー`} /></div>
+  {days.length > 0 ? (
+    <>
+      {/* 開催日が何日かある大会（尾坂杯など）は、日程ごとにドローを分けて並べる（画像の day。official-extra.js） */}
+      <nav class="jump jump--scroll hscroll rv" data-hscroll aria-label="日程へ移動">
+        <div class="jump__track hscroll__track">
+          {days.map((g) => <a class="jump__link" href={`#${g.id}`}>{g.head}</a>)}
+        </div>
+        <span class="hscroll__hint" aria-hidden="true"><span class="hscroll__arrow"></span>SCROLL</span>
+      </nav>
+      {days.map((g) => (
+        <section class="division rv" id={g.id}>
+          <h3 class="sub-head">{g.head}<span class="sub-head__place">　{g.place}</span></h3>
+          <SheetList images={g.images} alt={`${e.name} ドロー`} />
+        </section>
+      ))}
+      {draw.pdfs.length > 0 && <div class="rv"><SheetList pdfs={draw.pdfs} alt={`${e.name} ドロー`} /></div>}
+    </>
+  ) : (
+    <div class="rv"><SheetList images={draw.images} pdfs={draw.pdfs} alt={`${e.name} ドロー`} /></div>
+  )}
   <LeagueCalcLink e={e} />
 </EventSection>
