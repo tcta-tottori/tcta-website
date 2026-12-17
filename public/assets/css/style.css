@@ -2080,6 +2080,10 @@ a.entry-row:hover .sqbtn { background: var(--red); border-color: var(--red); col
 .entry-row__event > .mq { flex: 1; min-width: 0; }
 .entry-row__ico { flex: none; width: 14px; height: 14px; margin-top: 4px; color: var(--red); }  /* 種目のアイコン・会場の地図のピンとも赤（大会カードと同じ） */
 .entry-row__venue .venue-logo { height: 1.25em; vertical-align: -.28em; }
+/* 会場：ピンのアイコンを右端に置き、その左に会場名（右寄せ）。スマホは右の列の右端、広い画面では会場がその行の右端 */
+.entry-row__venue { flex-direction: row-reverse; text-align: right; }
+.entry-row__venue > .mq { text-align: right; }
+.entry-row__venue > .mq .mq__inner { display: block; }
 .entry-row .sqbtn { display: none; }
 
 /* ---- トップの大会情報の一覧（HomeTournaments.astro。.entry-row--tl）----
@@ -2142,6 +2146,7 @@ a.entry-row:hover .sqbtn { background: var(--red); border-color: var(--red); col
   /* 種目と会場は横に並べ、入り切らないときだけ会場が次の行に下がる */
   .entry-row__meta { display: flex; flex-wrap: wrap; gap: 4px 18px; }
   .entry-row__event > .mq { flex: initial; }
+  .entry-row__venue { margin-left: auto; }
   .entry-row__date.entry-row__due { justify-self: start; text-align: left; }
   .entry-left--sp { display: none; }
   .entry-left--tb { display: table; margin-top: 8px; }
