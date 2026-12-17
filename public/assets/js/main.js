@@ -2809,15 +2809,18 @@
   /* ---------- 締切の日の 20:00（日本時間）を過ぎた大会を、受付中の一覧から外す ----------
      公開ページはキャッシュされる（最長1日）ので、締切を過ぎても古いページには「受付中」が残る。
      見た時刻（日本時間）が 締切日（data-due-end の 'YYYY-MM-DD'）の 20:00 以降なら、その行を隠し、
-     行が1つも残らなければ区画（#entry）ごと隠す。サーバー側の決まり（schedule.js の autoStatus）と同じ */
+     行が1つも残らなければ区画（#entry）ごと隠す。同じ大会は、大会情報（直近大会）の一覧に隠して置いてあり（data-show-after-due）、同じ時刻に出す。サーバー側の決まり（schedule.js の autoStatus）と同じ */
   function initEntryClose() {
-    var rows = document.querySelectorAll('[data-due-end]');
+    var rows = document.querySelectorAll('[data-due-end], [data-show-after-due]');
     if (!rows.length) return;
     var now = Date.now();
     rows.forEach(function (li) {
-      var p = (li.getAttribute('data-due-end') || '').split('-').map(Number);
+      var closing = li.hasAttribute('data-due-end');
+      var p = (li.getAttribute(closing ? 'data-due-end' : 'data-show-after-due') || '').split('-').map(Number);
       var end = Date.UTC(p[0], p[1] - 1, p[2], 20, 0, 0) - 9 * 60 * 60 * 1000;
-      if (!isNaN(end) && now >= end) li.hidden = true;
+      if (isNaN(end) || now < end) return;
+      // 締切を過ぎた：受付中の区画では隠し、大会情報（直近大会）の一覧では出す
+      li.hidden = closing;
     });
     var sec = document.getElementById('entry');
     if (sec && !sec.querySelector('.entry-list > li:not([hidden])')) sec.hidden = true;
