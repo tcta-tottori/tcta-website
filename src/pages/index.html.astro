@@ -31,7 +31,7 @@ const phaseOf = (t) => {
   if (dueAt(ph.due, first) <= Date.now()) return null;
   const uniq = (xs) => [...new Set(xs)];
   return { ...t, status: 'open', due: ph.due, date: first.replace(/-/g, '.'), title: `${t.title}（${ph.label}）`,
-    event: uniq(days.map((d) => d.event)).join('／'), venue: uniq(days.map((d) => d.place)).join('／') };
+    event: uniq(days.map((d) => d.event)).join('／'), venue: uniq(days.flatMap((d) => String(d.place).split('・'))).join('・') };
 };
 const ENTRY_OPEN = [
   ...ENTRY_OPEN_ALL.filter((t) => !ENTRY_PHASE[t.slug]),
