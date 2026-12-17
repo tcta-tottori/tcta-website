@@ -2806,6 +2806,23 @@
      公開ページはキャッシュされる（最長1日）ので、サーバーで書いた日数は見た日とずれることがある。
      見た日（日本時間）から締切（data-due-left の 'YYYY-MM-DD'）までの日数を数え直す。
      当日は「本日締切」、締切を過ぎていれば隠す。3日以内には .is-urgent の印を付ける（見た目はいつも赤の塗りつぶし）。決まりは EntryOpen.astro と同じ */
+  /* ---------- 締切の日の 20:00（日本時間）を過ぎた大会を、受付中の一覧から外す ----------
+     公開ページはキャッシュされる（最長1日）ので、締切を過ぎても古いページには「受付中」が残る。
+     見た時刻（日本時間）が 締切日（data-due-end の 'YYYY-MM-DD'）の 20:00 以降なら、その行を隠し、
+     行が1つも残らなければ区画（#entry）ごと隠す。サーバー側の決まり（schedule.js の autoStatus）と同じ */
+  function initEntryClose() {
+    var rows = document.querySelectorAll('[data-due-end]');
+    if (!rows.length) return;
+    var now = Date.now();
+    rows.forEach(function (li) {
+      var p = (li.getAttribute('data-due-end') || '').split('-').map(Number);
+      var end = Date.UTC(p[0], p[1] - 1, p[2], 20, 0, 0) - 9 * 60 * 60 * 1000;
+      if (!isNaN(end) && now >= end) li.hidden = true;
+    });
+    var sec = document.getElementById('entry');
+    if (sec && !sec.querySelector('.entry-list > li:not([hidden])')) sec.hidden = true;
+  }
+
   function initEntryLeft() {
     var tags = document.querySelectorAll('[data-due-left]');
     if (!tags.length) return;
@@ -2933,6 +2950,7 @@
     initFilters();
     initViewSwitch();
     initHomeView();
+    initEntryClose();
     initEntryLeft();
     initEntryMarquee();
     initNewsFilter();
