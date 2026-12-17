@@ -13,8 +13,8 @@
 //   イベント … 管理画面の「イベント情報」のうち、開催日の入ったもの（テニス祭りなど）。黒いマス
 //   水曜テニス … 水曜テニス教室（毎週水曜 18:00〜21:00・井原公園）。水曜のマスに緑の点。マスの下の一覧には月の頭に1行だけ
 import { siteData } from '../lib/cms.js';
-import { STATUS_LABEL, monthGrid, todayJST, dueDate, drawMeetingDate, DRAW_MEETING } from '../data/schedule.js';
-import { CALENDAR_DAYS } from '../data/official-extra.js';
+import { STATUS_LABEL, monthGrid, todayJST, dueDate, dueAt, drawMeetingDate, DRAW_MEETING } from '../data/schedule.js';
+import { CALENDAR_DAYS, ENTRY_PHASE } from '../data/official-extra.js';
 
 interface Props {
   /** テニスイベントと水曜テニスも載せる（トップページ） */
@@ -32,7 +32,10 @@ const BASE = extras
 const SCHEDULE = BASE.flatMap((t) => {
   const cd = CALENDAR_DAYS[t.slug];
   if (!cd?.days?.length) return [t];
-  return cd.days.map((d, i) => ({ ...t, date: d.date, event: d.event, place: d.place, dayLabel: d.label, dayIndex: i }));
+  // 期ごとに締切が分かれる大会（ENTRY_PHASE）は、いま受け付けている期の日だけ「受付中」（その期の締切の 20:00 まで）
+  const ph = ENTRY_PHASE[t.slug];
+  const phaseOpen = (d) => ph && d.label === ph.label && t.status !== 'past' && dueAt(ph.due, d.date) > Date.now();
+  return cd.days.map((d, i) => ({ ...t, date: d.date, event: d.event, place: d.place, dayLabel: d.label, dayIndex: i, ...(phaseOpen(d) ? { status: 'open' } : {}) }));
 }).sort((a, b) => a.date.localeCompare(b.date));
 // 大会の行き先：大会のページ（要項・ドロー・結果がまとまっている）。ページの無い大会は外のページ（市民体育祭など）
 const goOf = (t) => {
