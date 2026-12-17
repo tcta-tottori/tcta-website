@@ -121,6 +121,15 @@ export const EXTRA_MATERIALS = {
         { src: 'assets/pdf/events/r8-no19/尾坂杯シングルス申込用紙.pdf', label: 'シングルス申込用紙（後期・2/5締切）', kb: 88 },
       ],
     },
+    // 前期（ダブルス）のドロー（2026.12.17。12/27・1/3・1/9 の3日分。後期のドローは 2/6 のドロー会議のあとに追加する）
+    draw: {
+      images: [
+        { src: 'assets/img/events/r8-no19/draw-01.webp', label: '12/27 男子45歳以上・65歳以上ダブルス', w: 1542, h: 1581 },
+        { src: 'assets/img/events/r8-no19/draw-02.webp', label: '1/3 男子A級ダブルス', w: 1585, h: 667 },
+        { src: 'assets/img/events/r8-no19/draw-03.webp', label: '1/9 男子B級・女子45歳以上ダブルス', w: 1479, h: 1645 },
+      ],
+      pdfs: [{ src: 'assets/pdf/events/r8-no19/尾坂杯前期ドロー.pdf', label: '尾坂杯 前期ダブルス ドロー（要項つき）', kb: 223 }],
+    },
   },
   // 第53回尾坂杯（令和7年度）：男子B級シングルス優勝 細川 善貴さんの写真を、ご本人の依頼で差し替えた写真（旧サイトの差し替え後の写真。2026.11.23）
   'r7-osaka': {
@@ -601,6 +610,7 @@ export const EXTRA_CARDS = [
 
 // short … 全ページ上部の赤い帯（important のとき）に出す短い文。要点だけにする（無ければ title を出す）
 export const EXTRA_NEWS = [
+  { slug: 'official-20261217-osaka-draw', date: '2026-12-17', createdAt: '2026-12-17T18:00:00+09:00', category: '大会', title: '第54回尾坂杯鳥取室内テニス大会 前期（ダブルス）のドローを掲載しました', href: 'draw-r8-no19.html' },
   { slug: 'official-20261211-tottori-univ-result', date: '2026-12-11', createdAt: '2026-12-11T14:00:00+09:00', category: '大会', title: '鳥大オープンテニス大会（12/6）の結果を掲載しました', href: 'result-r8-tottori-univ-winter.html' },
   { slug: 'official-20261205-tottori-univ-delay', date: '2026-12-05', createdAt: '2026-12-05T12:00:00+09:00', category: '大会', title: '【12/6 鳥大オープン】天候のため開始を1時間遅らせます（受付 9:00〜・試合開始 10:00）', href: 'draw-r8-tottori-univ-winter.html#time-change' },
   { slug: 'official-20261203-tottori-univ-redraw', date: '2026-12-03', createdAt: '2026-12-03T09:00:00+09:00', category: '大会', title: '鳥大オープンテニス大会（12/6）の男子シングルスのドローを改訂版に差し替えました（リドロー）', href: 'draw-r8-tottori-univ-winter.html' },
