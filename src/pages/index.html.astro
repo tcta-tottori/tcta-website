@@ -7,11 +7,11 @@ import LinkCard from '../components/LinkCard.astro';
 import NewsRow from '../components/NewsRow.astro';
 import Icon from '../components/Icon.astro';
 import { siteData } from '../lib/cms.js';
-import { todayJST, dueDate } from '../data/schedule.js';
+import { todayJST, dueDate, dueAt } from '../data/schedule.js';
 import { LINK_ROWS, LINK_GROUPS } from '../data/links.js';
 import { NEWS_VISIBLE, NEWS_VISIBLE_PC, NEWS_KINDS } from '../data/news.js';
 import ScheduleCalendar from '../components/ScheduleCalendar.astro';
-import { CALENDAR_DAYS } from '../data/official-extra.js';
+import { CALENDAR_DAYS, ENTRY_PHASE } from '../data/official-extra.js';
 
 // 大会カード・お知らせは EmDash から（1 リクエストに 1 回だけ読む）
 const { TOURNAMENTS, NEWS } = await siteData(Astro);
@@ -20,7 +20,23 @@ const NEWS_FILTERS = NEWS_KINDS.map((k) => ({ ...k, n: NEWS.filter((x) => x.kind
 // エントリー受付中の大会（トップの大会カードのうち、状態が「受付中」のもの。ヒーローの直後の区画に出す）
 // 京丹後市テニス協会の大会（申込みは同協会のエントリーフォーム）は、受付中でもこの欄には出さない（大会情報の一覧には出す）
 const ENTRY_OPEN_EXCLUDE = /京丹後/;
-const ENTRY_OPEN = TOURNAMENTS.filter((t) => t.status === 'open' && !ENTRY_OPEN_EXCLUDE.test(t.title));
+const ENTRY_OPEN_ALL = TOURNAMENTS.filter((t) => t.status === 'open' && !ENTRY_OPEN_EXCLUDE.test(t.title));
+// 前期・後期のように締切が分かれている大会（official-extra.js の ENTRY_PHASE）は、大会全体が受付終了になっても、
+// いま受け付けている期だけを、その期の開催日・種目・会場で受付中の区画に1行出す（その期の締切の 20:00 まで）
+const phaseOf = (t) => {
+  const ph = ENTRY_PHASE[t.slug];
+  const days = (CALENDAR_DAYS[t.slug]?.days ?? []).filter((d) => d.label === ph?.label);
+  if (!ph || !days.length || t.status === 'past' || ENTRY_OPEN_EXCLUDE.test(t.title)) return null;
+  const first = days[0].date;
+  if (dueAt(ph.due, first) <= Date.now()) return null;
+  const uniq = (xs) => [...new Set(xs)];
+  return { ...t, status: 'open', due: ph.due, date: first.replace(/-/g, '.'), title: `${t.title}（${ph.label}）`,
+    event: uniq(days.map((d) => d.event)).join('／'), venue: uniq(days.map((d) => d.place)).join('／') };
+};
+const ENTRY_OPEN = [
+  ...ENTRY_OPEN_ALL.filter((t) => !ENTRY_PHASE[t.slug]),
+  ...TOURNAMENTS.map((t) => (t.status === 'open' && !ENTRY_OPEN_EXCLUDE.test(t.title) ? t : phaseOf(t))).filter((t) => t && ENTRY_PHASE[t.slug]),
+];
 
 const CATCH = 'PLAY BEYOND.';
 // 英字は左から1文字ずつ出すので、文字に分解しておく。
@@ -65,13 +81,15 @@ const byDay = (t) => {
     venue: d.place,
     title: d.label ? `${t.title}（${d.label}）` : t.title,
     ...(d.date < today ? { status: 'past' } : {}),
+    // 期ごとに締切が分かれる大会は、いま受け付けている期の行だけ「受付中」
+    ...(ENTRY_OPEN.some((e) => e.slug === t.slug && e.title === `${t.title}（${d.label}）`) ? { status: 'open' } : {}),
   }));
 };
 const HOME_TOURNAMENTS = TOURNAMENTS
   .flatMap((t) => {
     // エントリー受付中の区画に出している大会は、はじめは隠して並べておく（同じ大会が2か所に並ばないように）。
     // 締切の日の 20:00 を過ぎると、受付中の区画から外れるのと同時に、ここに出る（キャッシュされた古いページでも。main.js の initEntryClose）
-    if (!ENTRY_OPEN.includes(t)) return byDay(t);
+    if (!ENTRY_OPEN.includes(t) || ENTRY_PHASE[t.slug]) return byDay(t);
     const iso = dueDate(String(t.due ?? '').trim().match(/^\d{1,2}\/\d{1,2}/)?.[0], t.date.replace(/\./g, '-'));
     return iso ? byDay(t).map((x) => ({ ...x, deferIso: iso })) : []; // 締切の日付が読めない大会は、これまでどおりこちらには出さない
   })
