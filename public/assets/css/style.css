@@ -2069,6 +2069,7 @@ a.entry-row:hover .sqbtn { background: var(--red); border-color: var(--red); col
 @media (prefers-reduced-motion: reduce) { .entry-left { animation: none; } }
 .entry-left--tb, .entry-left--box { display: none; }
 .entry-left[hidden] { display: none !important; }
+.entry-list > li[hidden], #entry[hidden] { display: none !important; }
 .entry-row__main { grid-area: main; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
 .entry-row__title { display: flex; align-items: center; gap: 10px; min-width: 0; }
 /* 大会名は意味の切れ目（EntryOpen.astro の nameParts が入れる <wbr>）でだけ折り返す（流さないとき） */
