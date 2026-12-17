@@ -1006,7 +1006,9 @@
        吹き出しの外を押す・×・Esc・月を送る・同じマスをもう一度押すと閉じる */
     var DOWJ = ['日', '月', '火', '水', '木', '金', '土'];
     var pop = null, popCell = null;
+    var popMonth = null;
     function closePop() {
+      if (popMonth) { popMonth.style.marginBottom = ''; popMonth = null; }
       if (pop && pop.parentNode) pop.parentNode.removeChild(pop);
       if (popCell) { popCell.classList.remove('is-picked'); popCell.setAttribute('aria-expanded', 'false'); }
       pop = null; popCell = null;
@@ -1055,6 +1057,9 @@
         pop.style.top = (cell.offsetTop - pop.offsetHeight - 8) + 'px';
         pop.classList.add('is-above');
       }
+      // 吹き出しが月の枠の下にはみ出すとき（種目の長い大会の日など）は、はみ出すぶんだけ枠の下に余白を足して、隠れないようにする
+      var over = pop.getBoundingClientRect().bottom + 16 - month.getBoundingClientRect().bottom;
+      if (over > 0) { month.style.marginBottom = Math.ceil(over) + 'px'; popMonth = month; }
       popCell = cell;
       cell.classList.add('is-picked');
       cell.setAttribute('aria-expanded', 'true');
