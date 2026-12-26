@@ -2831,6 +2831,20 @@
     if (sec && !sec.querySelector('.entry-list > li:not([hidden])')) sec.hidden = true;
   }
 
+  /* 大会情報の一覧の「開催まで あと N 日」。ページは CDN に残るので、見た日（日本時間）で数え直す */
+  function initOpenLeft() {
+    var tags = document.querySelectorAll('[data-open-on]');
+    if (!tags.length) return;
+    var jst = new Date(Date.now() + 9 * 60 * 60 * 1000);
+    var today = Date.UTC(jst.getUTCFullYear(), jst.getUTCMonth(), jst.getUTCDate());
+    tags.forEach(function (el) {
+      var p = el.getAttribute('data-open-on').split('-').map(Number);
+      var n = Math.round((Date.UTC(p[0], p[1] - 1, p[2]) - today) / 86400000);
+      if (isNaN(n)) return;
+      el.textContent = n < 0 ? '開催済み' : n === 0 ? '本日開催' : n === 1 ? '明日開催' : '開催まで あと' + n + '日';
+    });
+  }
+
   function initEntryLeft() {
     var tags = document.querySelectorAll('[data-due-left]');
     if (!tags.length) return;
@@ -2959,6 +2973,7 @@
     initViewSwitch();
     initHomeView();
     initEntryClose();
+    initOpenLeft();
     initEntryLeft();
     initEntryMarquee();
     initNewsFilter();

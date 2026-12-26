@@ -2087,6 +2087,13 @@ a.entry-row:hover .sqbtn { background: var(--red); border-color: var(--red); col
 .entry-row__venue > .mq { flex: 0 1 auto; text-align: right; }
 .entry-row__venue > .mq .mq__inner { display: block; }
 .entry-row .sqbtn { display: none; }
+/* PC：会場は種目の下に、左揃えで（ピンは左端、その右に会場名） */
+@media (min-width: 1024px) {
+  .entry-row__meta { flex-direction: column; row-gap: 2px; }
+  .entry-row__meta > .entry-row__event:not(.entry-row__venue) { flex: none; width: 100%; }
+  .entry-row__venue { max-width: 100%; margin-left: 0; flex-direction: row; text-align: left; }
+  .entry-row__venue > .mq { text-align: left; }
+}
 
 /* ---- トップの大会情報の一覧（HomeTournaments.astro。.entry-row--tl）----
    エントリー受付中の行と同じ型で、締切の代わりに状態のバッジ、右端に 要項・ドロー・結果 の3つのボタン。

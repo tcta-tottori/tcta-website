@@ -74,7 +74,7 @@ const extAttrs = (href) => (/^https?:/.test(href ?? '') ? { target: '_blank', re
               )}
             </span>
             <span class="entry-row__status"><span class="visually-hidden">状態：</span>{left
-              ? <span class="badge badge--open badge--count">{left}</span>
+              ? <span class="badge badge--open badge--count" data-open-on={t.date.split('.').map((x, k) => (k ? x.padStart(2, '0') : x)).join('-')}>{left}</span>
               : <span class={`badge ${t.deferIso ? STATUS.closed.badge : badge.badge}`}>{t.deferIso ? STATUS.closed.label : badge.label}</span>}</span>
             <span class="entry-row__btns">
               {(t.buttons ?? []).map((b) =>
